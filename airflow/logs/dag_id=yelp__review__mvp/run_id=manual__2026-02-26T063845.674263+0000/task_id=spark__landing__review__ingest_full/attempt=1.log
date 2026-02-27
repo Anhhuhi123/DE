@@ -1,0 +1,751 @@
+[2026-02-26T06:38:46.812+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-26T06:38:46.853+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: yelp__review__mvp.spark__landing__review__ingest_full manual__2026-02-26T06:38:45.674263+00:00 [queued]>
+[2026-02-26T06:38:46.863+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: yelp__review__mvp.spark__landing__review__ingest_full manual__2026-02-26T06:38:45.674263+00:00 [queued]>
+[2026-02-26T06:38:46.863+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-02-26T06:38:46.879+0000] {taskinstance.py:2330} INFO - Executing <Task(DockerOperator): spark__landing__review__ingest_full> on 2026-02-26 06:38:45.674263+00:00
+[2026-02-26T06:38:46.885+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'yelp__review__mvp', 'spark__landing__review__ingest_full', 'manual__2026-02-26T06:38:45.674263+00:00', '--job-id', '43', '--raw', '--subdir', 'DAGS_FOLDER/yelp__review__mvp.py', '--cfg-path', '/tmp/tmp6_mtfsgq']
+[2026-02-26T06:38:46.888+0000] {standard_task_runner.py:91} INFO - Job 43: Subtask spark__landing__review__ingest_full
+[2026-02-26T06:38:46.889+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=2637) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-02-26T06:38:46.890+0000] {standard_task_runner.py:64} INFO - Started process 2638 to run task
+[2026-02-26T06:38:46.949+0000] {task_command.py:426} INFO - Running <TaskInstance: yelp__review__mvp.spark__landing__review__ingest_full manual__2026-02-26T06:38:45.674263+00:00 [running]> on host ***-scheduler
+[2026-02-26T06:38:47.062+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='yelp__review__mvp' AIRFLOW_CTX_TASK_ID='spark__landing__review__ingest_full' AIRFLOW_CTX_EXECUTION_DATE='2026-02-26T06:38:45.674263+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-26T06:38:45.674263+00:00'
+[2026-02-26T06:38:47.063+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-26T06:38:47.113+0000] {docker.py:367} INFO - Starting docker container from image datalab-spark-master:latest
+[2026-02-26T06:38:47.451+0000] {docker.py:438} INFO - [spark] app_name=yelp__review__mvp::spark__landing__review__ingest_full
+[2026-02-26T06:38:47.451+0000] {docker.py:438} INFO - [spark] master=spark://spark-master:7077
+[2026-02-26T06:38:47.452+0000] {docker.py:438} INFO - [spark] driver_host=172.18.0.18
+[2026-02-26T06:38:50.098+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkContext: Running Spark version 3.5.1
+[2026-02-26T06:38:50.100+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-02-26T06:38:50.101+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkContext: Java version 11.0.22
+[2026-02-26T06:38:50.159+0000] {docker.py:438} INFO - 26/02/26 06:38:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-02-26T06:38:50.243+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO ResourceUtils: ==============================================================
+[2026-02-26T06:38:50.244+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-02-26T06:38:50.245+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO ResourceUtils: ==============================================================
+[2026-02-26T06:38:50.245+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkContext: Submitted application: job_review__landing__ingest_full
+[2026-02-26T06:38:50.266+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-02-26T06:38:50.279+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO ResourceProfile: Limiting resource is cpu
+[2026-02-26T06:38:50.280+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-02-26T06:38:50.330+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SecurityManager: Changing view acls to: spark
+[2026-02-26T06:38:50.331+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SecurityManager: Changing modify acls to: spark
+[2026-02-26T06:38:50.332+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SecurityManager: Changing view acls groups to:
+[2026-02-26T06:38:50.332+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SecurityManager: Changing modify acls groups to: 
+[2026-02-26T06:38:50.333+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+[2026-02-26T06:38:50.599+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO Utils: Successfully started service 'sparkDriver' on port 33403.
+[2026-02-26T06:38:50.645+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkEnv: Registering MapOutputTracker
+[2026-02-26T06:38:50.680+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkEnv: Registering BlockManagerMaster
+[2026-02-26T06:38:50.700+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-02-26T06:38:50.701+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-02-26T06:38:50.705+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-02-26T06:38:50.736+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-198af7e0-c9bc-47c8-918f-736e5bcaf3c3
+[2026-02-26T06:38:50.752+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-02-26T06:38:50.767+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-02-26T06:38:50.901+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-02-26T06:38:50.955+0000] {docker.py:438} INFO - 26/02/26 06:38:50 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-02-26T06:38:51.065+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+[2026-02-26T06:38:51.111+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.12:7077 after 28 ms (0 ms spent in bootstraps)
+[2026-02-26T06:38:51.194+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20260226063851-0015
+[2026-02-26T06:38:51.196+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/0 on worker-20260226051614-172.18.0.13-39801 (172.18.0.13:39801) with 8 core(s)
+[2026-02-26T06:38:51.200+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/0 on hostPort 172.18.0.13:39801 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:38:51.200+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/1 on worker-20260226051615-172.18.0.15-39243 (172.18.0.15:39243) with 8 core(s)
+[2026-02-26T06:38:51.201+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/1 on hostPort 172.18.0.15:39243 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:38:51.201+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/2 on worker-20260226051615-172.18.0.14-34319 (172.18.0.14:34319) with 8 core(s)
+[2026-02-26T06:38:51.202+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/2 on hostPort 172.18.0.14:34319 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:38:51.206+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34097.
+[2026-02-26T06:38:51.207+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO NettyBlockTransferService: Server created on 172.18.0.18 0.0.0.0:34097
+[2026-02-26T06:38:51.208+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-02-26T06:38:51.214+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 172.18.0.18, 34097, None)
+[2026-02-26T06:38:51.218+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.18:34097 with 434.4 MiB RAM, BlockManagerId(driver, 172.18.0.18, 34097, None)
+[2026-02-26T06:38:51.226+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 172.18.0.18, 34097, None)
+[2026-02-26T06:38:51.227+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 172.18.0.18, 34097, None)
+[2026-02-26T06:38:51.234+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/1 is now RUNNING
+[2026-02-26T06:38:51.235+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/0 is now RUNNING
+[2026-02-26T06:38:51.236+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/2 is now RUNNING
+[2026-02-26T06:38:51.474+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[2026-02-26T06:38:51.706+0000] {docker.py:438} INFO - step=read src=s3a://raw/yelp/review/full/*.json
+[2026-02-26T06:38:51.784+0000] {docker.py:438} INFO - 26/02/26 06:38:51 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-02-26T06:38:52.241+0000] {docker.py:438} INFO - 26/02/26 06:38:52 INFO SharedState: Warehouse path is 'hdfs://namenode:8020/user/hive/warehouse'.
+[2026-02-26T06:38:53.899+0000] {docker.py:438} INFO - 26/02/26 06:38:53 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-02-26T06:38:53.922+0000] {docker.py:438} INFO - 26/02/26 06:38:53 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+[2026-02-26T06:38:53.923+0000] {docker.py:438} INFO - 26/02/26 06:38:53 INFO MetricsSystemImpl: s3a-file-system metrics system started
+[2026-02-26T06:38:55.524+0000] {docker.py:438} INFO - 26/02/26 06:38:55 INFO InMemoryFileIndex: It took 72 ms to list leaf files for 1 paths.
+[2026-02-26T06:38:55.658+0000] {docker.py:438} INFO - 26/02/26 06:38:55 INFO InMemoryFileIndex: It took 26 ms to list leaf files for 1 paths.
+[2026-02-26T06:38:56.901+0000] {docker.py:438} INFO - 26/02/26 06:38:56 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.13:59424) with ID 0,  ResourceProfileId 0
+[2026-02-26T06:38:56.937+0000] {docker.py:438} INFO - 26/02/26 06:38:56 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.14:43840) with ID 2,  ResourceProfileId 0
+[2026-02-26T06:38:56.939+0000] {docker.py:438} INFO - 26/02/26 06:38:56 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.15:52426) with ID 1,  ResourceProfileId 0
+[2026-02-26T06:38:57.107+0000] {docker.py:438} INFO - 26/02/26 06:38:57 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.13:40711 with 434.4 MiB RAM, BlockManagerId(0, 172.18.0.13, 40711, None)
+[2026-02-26T06:38:57.109+0000] {docker.py:438} INFO - 26/02/26 06:38:57 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.15:44997 with 434.4 MiB RAM, BlockManagerId(1, 172.18.0.15, 44997, None)
+[2026-02-26T06:38:57.114+0000] {docker.py:438} INFO - 26/02/26 06:38:57 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.14:35735 with 434.4 MiB RAM, BlockManagerId(2, 172.18.0.14, 35735, None)
+[2026-02-26T06:38:58.710+0000] {docker.py:438} INFO - 26/02/26 06:38:58 INFO FileSourceStrategy: Pushed Filters:
+[2026-02-26T06:38:58.737+0000] {docker.py:438} INFO - 26/02/26 06:38:58 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-02-26T06:38:59.025+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 202.6 KiB, free 434.2 MiB)
+[2026-02-26T06:38:59.077+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 34.9 KiB, free 434.2 MiB)
+[2026-02-26T06:38:59.080+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.18.0.18:34097 (size: 34.9 KiB, free: 434.4 MiB)
+[2026-02-26T06:38:59.086+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO SparkContext: Created broadcast 0 from json at <unknown>:0
+[2026-02-26T06:38:59.105+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-02-26T06:38:59.337+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO SparkContext: Starting job: json at <unknown>:0
+[2026-02-26T06:38:59.353+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO DAGScheduler: Got job 0 (json at <unknown>:0) with 40 output partitions
+[2026-02-26T06:38:59.354+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO DAGScheduler: Final stage: ResultStage 0 (json at <unknown>:0)
+[2026-02-26T06:38:59.355+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO DAGScheduler: Parents of final stage: List()
+[2026-02-26T06:38:59.358+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO DAGScheduler: Missing parents: List()
+[2026-02-26T06:38:59.364+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[3] at json at <unknown>:0), which has no missing parents
+[2026-02-26T06:38:59.468+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 16.8 KiB, free 434.2 MiB)
+[2026-02-26T06:38:59.470+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 8.0 KiB, free 434.1 MiB)
+[2026-02-26T06:38:59.473+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.18.0.18:34097 (size: 8.0 KiB, free: 434.4 MiB)
+[2026-02-26T06:38:59.474+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+[2026-02-26T06:38:59.487+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO DAGScheduler: Submitting 40 missing tasks from ResultStage 0 (MapPartitionsRDD[3] at json at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+[2026-02-26T06:38:59.489+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSchedulerImpl: Adding task set 0.0 with 40 tasks resource profile 0
+[2026-02-26T06:38:59.524+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.18.0.14, executor 2, partition 0, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.531+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (172.18.0.15, executor 1, partition 1, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.534+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (172.18.0.13, executor 0, partition 2, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.535+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (172.18.0.14, executor 2, partition 3, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.536+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (172.18.0.15, executor 1, partition 4, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.537+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (172.18.0.13, executor 0, partition 5, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.538+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (172.18.0.14, executor 2, partition 6, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.540+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (172.18.0.15, executor 1, partition 7, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.541+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (172.18.0.13, executor 0, partition 8, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.542+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (172.18.0.14, executor 2, partition 9, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.543+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (172.18.0.15, executor 1, partition 10, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.545+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 11.0 in stage 0.0 (TID 11) (172.18.0.13, executor 0, partition 11, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.550+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 12.0 in stage 0.0 (TID 12) (172.18.0.14, executor 2, partition 12, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.552+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 13.0 in stage 0.0 (TID 13) (172.18.0.15, executor 1, partition 13, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.553+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 14.0 in stage 0.0 (TID 14) (172.18.0.13, executor 0, partition 14, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.553+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 15.0 in stage 0.0 (TID 15) (172.18.0.14, executor 2, partition 15, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.555+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 16.0 in stage 0.0 (TID 16) (172.18.0.15, executor 1, partition 16, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:38:59.557+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 17.0 in stage 0.0 (TID 17) (172.18.0.13, executor 0, partition 17, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.557+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 18.0 in stage 0.0 (TID 18) (172.18.0.14, executor 2, partition 18, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.558+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 19.0 in stage 0.0 (TID 19) (172.18.0.15, executor 1, partition 19, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.560+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 20.0 in stage 0.0 (TID 20) (172.18.0.13, executor 0, partition 20, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.562+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 21.0 in stage 0.0 (TID 21) (172.18.0.14, executor 2, partition 21, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.564+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 22.0 in stage 0.0 (TID 22) (172.18.0.15, executor 1, partition 22, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:38:59.565+0000] {docker.py:438} INFO - 26/02/26 06:38:59 INFO TaskSetManager: Starting task 23.0 in stage 0.0 (TID 23) (172.18.0.13, executor 0, partition 23, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:00.190+0000] {docker.py:438} INFO - 26/02/26 06:39:00 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.18.0.14:35735 (size: 8.0 KiB, free: 434.4 MiB)
+[2026-02-26T06:39:00.202+0000] {docker.py:438} INFO - 26/02/26 06:39:00 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.18.0.13:40711 (size: 8.0 KiB, free: 434.4 MiB)
+[2026-02-26T06:39:00.207+0000] {docker.py:438} INFO - 26/02/26 06:39:00 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.18.0.15:44997 (size: 8.0 KiB, free: 434.4 MiB)
+[2026-02-26T06:39:02.670+0000] {docker.py:438} INFO - 26/02/26 06:39:02 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.18.0.13:40711 (size: 34.9 KiB, free: 434.4 MiB)
+[2026-02-26T06:39:02.755+0000] {docker.py:438} INFO - 26/02/26 06:39:02 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.18.0.15:44997 (size: 34.9 KiB, free: 434.4 MiB)
+[2026-02-26T06:39:02.805+0000] {docker.py:438} INFO - 26/02/26 06:39:02 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.18.0.14:35735 (size: 34.9 KiB, free: 434.4 MiB)
+[2026-02-26T06:39:12.282+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 24.0 in stage 0.0 (TID 24) (172.18.0.13, executor 0, partition 24, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.293+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 25.0 in stage 0.0 (TID 25) (172.18.0.13, executor 0, partition 25, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.309+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 12768 ms on 172.18.0.13 (executor 0) (1/40)
+[2026-02-26T06:39:12.317+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 23.0 in stage 0.0 (TID 23) in 12768 ms on 172.18.0.13 (executor 0) (2/40)
+[2026-02-26T06:39:12.571+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 26.0 in stage 0.0 (TID 26) (172.18.0.13, executor 0, partition 26, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.573+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 14.0 in stage 0.0 (TID 14) in 13029 ms on 172.18.0.13 (executor 0) (3/40)
+[2026-02-26T06:39:12.579+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 27.0 in stage 0.0 (TID 27) (172.18.0.13, executor 0, partition 27, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.580+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 28.0 in stage 0.0 (TID 28) (172.18.0.13, executor 0, partition 28, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.583+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 17.0 in stage 0.0 (TID 17) in 13037 ms on 172.18.0.13 (executor 0) (4/40)
+[2026-02-26T06:39:12.584+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 20.0 in stage 0.0 (TID 20) in 13037 ms on 172.18.0.13 (executor 0) (5/40)
+[2026-02-26T06:39:12.661+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 29.0 in stage 0.0 (TID 29) (172.18.0.14, executor 2, partition 29, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.664+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 12.0 in stage 0.0 (TID 12) in 13121 ms on 172.18.0.14 (executor 2) (6/40)
+[2026-02-26T06:39:12.696+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 30.0 in stage 0.0 (TID 30) (172.18.0.15, executor 1, partition 30, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.697+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 13166 ms on 172.18.0.15 (executor 1) (7/40)
+[2026-02-26T06:39:12.699+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 31.0 in stage 0.0 (TID 31) (172.18.0.15, executor 1, partition 31, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.702+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 32.0 in stage 0.0 (TID 32) (172.18.0.15, executor 1, partition 32, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.703+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 22.0 in stage 0.0 (TID 22) in 13155 ms on 172.18.0.15 (executor 1) (8/40)
+[2026-02-26T06:39:12.709+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 19.0 in stage 0.0 (TID 19) in 13160 ms on 172.18.0.15 (executor 1) (9/40)
+[2026-02-26T06:39:12.783+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 33.0 in stage 0.0 (TID 33) (172.18.0.14, executor 2, partition 33, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.784+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 18.0 in stage 0.0 (TID 18) in 13237 ms on 172.18.0.14 (executor 2) (10/40)
+[2026-02-26T06:39:12.788+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 34.0 in stage 0.0 (TID 34) (172.18.0.15, executor 1, partition 34, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.795+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 13256 ms on 172.18.0.15 (executor 1) (11/40)
+[2026-02-26T06:39:12.797+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 35.0 in stage 0.0 (TID 35) (172.18.0.15, executor 1, partition 35, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.800+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 13263 ms on 172.18.0.15 (executor 1) (12/40)
+[2026-02-26T06:39:12.828+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 13296 ms on 172.18.0.13 (executor 0) (13/40)
+[2026-02-26T06:39:12.830+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 36.0 in stage 0.0 (TID 36) (172.18.0.13, executor 0, partition 36, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.832+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 11.0 in stage 0.0 (TID 11) in 13291 ms on 172.18.0.13 (executor 0) (14/40)
+[2026-02-26T06:39:12.834+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 37.0 in stage 0.0 (TID 37) (172.18.0.13, executor 0, partition 37, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.868+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 38.0 in stage 0.0 (TID 38) (172.18.0.15, executor 1, partition 38, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:39:12.874+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 13.0 in stage 0.0 (TID 13) in 13325 ms on 172.18.0.15 (executor 1) (15/40)
+[2026-02-26T06:39:12.884+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 16.0 in stage 0.0 (TID 16) in 13339 ms on 172.18.0.15 (executor 1) (16/40)
+[2026-02-26T06:39:12.891+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Starting task 39.0 in stage 0.0 (TID 39) (172.18.0.15, executor 1, partition 39, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:12.918+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 13382 ms on 172.18.0.14 (executor 2) (17/40)
+[2026-02-26T06:39:12.943+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 13433 ms on 172.18.0.14 (executor 2) (18/40)
+[2026-02-26T06:39:12.982+0000] {docker.py:438} INFO - 26/02/26 06:39:12 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 13448 ms on 172.18.0.14 (executor 2) (19/40)
+[2026-02-26T06:39:13.044+0000] {docker.py:438} INFO - 26/02/26 06:39:13 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 13507 ms on 172.18.0.14 (executor 2) (20/40)
+[2026-02-26T06:39:13.233+0000] {docker.py:438} INFO - 26/02/26 06:39:13 INFO TaskSetManager: Finished task 15.0 in stage 0.0 (TID 15) in 13689 ms on 172.18.0.14 (executor 2) (21/40)
+[2026-02-26T06:39:13.300+0000] {docker.py:438} INFO - 26/02/26 06:39:13 INFO TaskSetManager: Finished task 21.0 in stage 0.0 (TID 21) in 13751 ms on 172.18.0.14 (executor 2) (22/40)
+[2026-02-26T06:39:13.370+0000] {docker.py:438} INFO - 26/02/26 06:39:13 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 13833 ms on 172.18.0.13 (executor 0) (23/40)
+[2026-02-26T06:39:13.910+0000] {docker.py:438} INFO - 26/02/26 06:39:13 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 14369 ms on 172.18.0.15 (executor 1) (24/40)
+[2026-02-26T06:39:16.151+0000] {docker.py:438} INFO - 26/02/26 06:39:16 INFO TaskSetManager: Finished task 29.0 in stage 0.0 (TID 29) in 3491 ms on 172.18.0.14 (executor 2) (25/40)
+[2026-02-26T06:39:16.281+0000] {docker.py:438} INFO - 26/02/26 06:39:16 INFO TaskSetManager: Finished task 33.0 in stage 0.0 (TID 33) in 3501 ms on 172.18.0.14 (executor 2) (26/40)
+[2026-02-26T06:39:16.946+0000] {docker.py:438} INFO - 26/02/26 06:39:16 INFO TaskSetManager: Finished task 39.0 in stage 0.0 (TID 39) in 4055 ms on 172.18.0.15 (executor 1) (27/40)
+[2026-02-26T06:39:17.134+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 25.0 in stage 0.0 (TID 25) in 4841 ms on 172.18.0.13 (executor 0) (28/40)
+[2026-02-26T06:39:17.283+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 37.0 in stage 0.0 (TID 37) in 4443 ms on 172.18.0.13 (executor 0) (29/40)
+[2026-02-26T06:39:17.429+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 28.0 in stage 0.0 (TID 28) in 4845 ms on 172.18.0.13 (executor 0) (30/40)
+[2026-02-26T06:39:17.454+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 31.0 in stage 0.0 (TID 31) in 4754 ms on 172.18.0.15 (executor 1) (31/40)
+[2026-02-26T06:39:17.501+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 38.0 in stage 0.0 (TID 38) in 4637 ms on 172.18.0.15 (executor 1) (32/40)
+[2026-02-26T06:39:17.534+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 24.0 in stage 0.0 (TID 24) in 5252 ms on 172.18.0.13 (executor 0) (33/40)
+[2026-02-26T06:39:17.537+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 30.0 in stage 0.0 (TID 30) in 4843 ms on 172.18.0.15 (executor 1) (34/40)
+[2026-02-26T06:39:17.622+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 36.0 in stage 0.0 (TID 36) in 4793 ms on 172.18.0.13 (executor 0) (35/40)
+[2026-02-26T06:39:17.632+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 34.0 in stage 0.0 (TID 34) in 4845 ms on 172.18.0.15 (executor 1) (36/40)
+[2026-02-26T06:39:17.657+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 35.0 in stage 0.0 (TID 35) in 4861 ms on 172.18.0.15 (executor 1) (37/40)
+[2026-02-26T06:39:17.675+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 26.0 in stage 0.0 (TID 26) in 5105 ms on 172.18.0.13 (executor 0) (38/40)
+[2026-02-26T06:39:17.685+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 32.0 in stage 0.0 (TID 32) in 4983 ms on 172.18.0.15 (executor 1) (39/40)
+[2026-02-26T06:39:17.738+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSetManager: Finished task 27.0 in stage 0.0 (TID 27) in 5161 ms on 172.18.0.13 (executor 0) (40/40)
+[2026-02-26T06:39:17.739+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool
+[2026-02-26T06:39:17.746+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO DAGScheduler: ResultStage 0 (json at <unknown>:0) finished in 18.355 s
+[2026-02-26T06:39:17.753+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-02-26T06:39:17.754+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+[2026-02-26T06:39:17.763+0000] {docker.py:438} INFO - 26/02/26 06:39:17 INFO DAGScheduler: Job 0 finished: json at <unknown>:0, took 18.437343 s
+[2026-02-26T06:39:18.649+0000] {docker.py:438} INFO - step=write_parquet dst=/data/landing/review/parquet/full/ mode=overwrite
+[2026-02-26T06:39:19.216+0000] {docker.py:438} INFO - 26/02/26 06:39:19 INFO FileSourceStrategy: Pushed Filters: 
+[2026-02-26T06:39:19.217+0000] {docker.py:438} INFO - 26/02/26 06:39:19 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-02-26T06:39:20.691+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-02-26T06:39:20.758+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-02-26T06:39:20.759+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-02-26T06:39:20.770+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-02-26T06:39:20.770+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-02-26T06:39:20.771+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-02-26T06:39:20.772+0000] {docker.py:438} INFO - 26/02/26 06:39:20 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-02-26T06:39:22.621+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO CodeGenerator: Code generated in 1493.756759 ms
+[2026-02-26T06:39:22.635+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 202.6 KiB, free 433.9 MiB)
+[2026-02-26T06:39:22.668+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 35.0 KiB, free 433.9 MiB)
+[2026-02-26T06:39:22.669+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.18:34097 (size: 35.0 KiB, free: 434.3 MiB)
+[2026-02-26T06:39:22.673+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO SparkContext: Created broadcast 2 from parquet at <unknown>:0
+[2026-02-26T06:39:22.680+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO FileSourceScanExec: Planning scan with bin packing, max size: 134217728 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-02-26T06:39:22.729+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO SparkContext: Starting job: parquet at <unknown>:0
+[2026-02-26T06:39:22.731+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO DAGScheduler: Got job 1 (parquet at <unknown>:0) with 40 output partitions
+[2026-02-26T06:39:22.731+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO DAGScheduler: Final stage: ResultStage 1 (parquet at <unknown>:0)
+[2026-02-26T06:39:22.732+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO DAGScheduler: Parents of final stage: List()
+[2026-02-26T06:39:22.734+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO DAGScheduler: Missing parents: List()
+[2026-02-26T06:39:22.735+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[7] at parquet at <unknown>:0), which has no missing parents
+[2026-02-26T06:39:22.858+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 223.0 KiB, free 433.7 MiB)
+[2026-02-26T06:39:22.874+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 80.2 KiB, free 433.6 MiB)
+[2026-02-26T06:39:22.874+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.18:34097 (size: 80.2 KiB, free: 434.2 MiB)
+[2026-02-26T06:39:22.882+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1585
+[2026-02-26T06:39:22.885+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO DAGScheduler: Submitting 40 missing tasks from ResultStage 1 (MapPartitionsRDD[7] at parquet at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+[2026-02-26T06:39:22.886+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSchedulerImpl: Adding task set 1.0 with 40 tasks resource profile 0
+[2026-02-26T06:39:22.889+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 40) (172.18.0.13, executor 0, partition 0, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.891+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 41) (172.18.0.15, executor 1, partition 1, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.893+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 2.0 in stage 1.0 (TID 42) (172.18.0.14, executor 2, partition 2, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.895+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 3.0 in stage 1.0 (TID 43) (172.18.0.13, executor 0, partition 3, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.898+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 4.0 in stage 1.0 (TID 44) (172.18.0.15, executor 1, partition 4, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.899+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 5.0 in stage 1.0 (TID 45) (172.18.0.14, executor 2, partition 5, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.901+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 6.0 in stage 1.0 (TID 46) (172.18.0.13, executor 0, partition 6, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.902+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 7.0 in stage 1.0 (TID 47) (172.18.0.15, executor 1, partition 7, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.907+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 8.0 in stage 1.0 (TID 48) (172.18.0.14, executor 2, partition 8, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.909+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 9.0 in stage 1.0 (TID 49) (172.18.0.13, executor 0, partition 9, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.911+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 10.0 in stage 1.0 (TID 50) (172.18.0.15, executor 1, partition 10, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.912+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 11.0 in stage 1.0 (TID 51) (172.18.0.14, executor 2, partition 11, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.912+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 12.0 in stage 1.0 (TID 52) (172.18.0.13, executor 0, partition 12, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.914+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 13.0 in stage 1.0 (TID 53) (172.18.0.15, executor 1, partition 13, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.916+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 14.0 in stage 1.0 (TID 54) (172.18.0.14, executor 2, partition 14, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.925+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 15.0 in stage 1.0 (TID 55) (172.18.0.13, executor 0, partition 15, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.926+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 16.0 in stage 1.0 (TID 56) (172.18.0.15, executor 1, partition 16, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.928+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 17.0 in stage 1.0 (TID 57) (172.18.0.14, executor 2, partition 17, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:39:22.929+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 18.0 in stage 1.0 (TID 58) (172.18.0.13, executor 0, partition 18, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.930+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 19.0 in stage 1.0 (TID 59) (172.18.0.15, executor 1, partition 19, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.931+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 20.0 in stage 1.0 (TID 60) (172.18.0.14, executor 2, partition 20, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.933+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 21.0 in stage 1.0 (TID 61) (172.18.0.13, executor 0, partition 21, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.934+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 22.0 in stage 1.0 (TID 62) (172.18.0.15, executor 1, partition 22, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.935+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO TaskSetManager: Starting task 23.0 in stage 1.0 (TID 63) (172.18.0.14, executor 2, partition 23, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:39:22.966+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.13:40711 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:39:22.972+0000] {docker.py:438} INFO - 26/02/26 06:39:22 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.15:44997 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:39:23.044+0000] {docker.py:438} INFO - 26/02/26 06:39:23 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.14:35735 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:39:24.196+0000] {docker.py:438} INFO - 26/02/26 06:39:24 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.14:35735 (size: 35.0 KiB, free: 434.2 MiB)
+[2026-02-26T06:39:24.286+0000] {docker.py:438} INFO - 26/02/26 06:39:24 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.13:40711 (size: 35.0 KiB, free: 434.2 MiB)
+[2026-02-26T06:39:24.314+0000] {docker.py:438} INFO - 26/02/26 06:39:24 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.15:44997 (size: 35.0 KiB, free: 434.2 MiB)
+[2026-02-26T06:40:05.737+0000] {docker.py:438} INFO - 26/02/26 06:40:05 INFO TaskSetManager: Starting task 24.0 in stage 1.0 (TID 64) (172.18.0.13, executor 0, partition 24, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:06.054+0000] {docker.py:438} INFO - 26/02/26 06:40:06 WARN TaskSetManager: Lost task 6.0 in stage 1.0 (TID 46) (172.18.0.13 executor 0): org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to hdfs://namenode:8020/data/landing/review/parquet/full.
+[2026-02-26T06:40:06.055+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:774)
+[2026-02-26T06:40:06.055+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeTask(FileFormatWriter.scala:420)
+[2026-02-26T06:40:06.056+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.WriteFilesExec.$anonfun$doExecuteWrite$1(WriteFiles.scala:100)
+[2026-02-26T06:40:06.056+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+[2026-02-26T06:40:06.057+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+[2026-02-26T06:40:06.057+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-02-26T06:40:06.058+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+[2026-02-26T06:40:06.059+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+[2026-02-26T06:40:06.059+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+[2026-02-26T06:40:06.060+0000] {docker.py:438} INFO - 	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+[2026-02-26T06:40:06.062+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-02-26T06:40:06.062+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-02-26T06:40:06.063+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-02-26T06:40:06.063+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-02-26T06:40:06.064+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-02-26T06:40:06.064+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-02-26T06:40:06.064+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-02-26T06:40:06.065+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-02-26T06:40:06.066+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:40:06.067+0000] {docker.py:438} INFO - Caused by: java.lang.OutOfMemoryError: Java heap space
+[2026-02-26T06:40:06.067+0000] {docker.py:438} INFO - 	at java.base/java.util.Arrays.copyOf(Unknown Source)
+[2026-02-26T06:40:06.068+0000] {docker.py:438} INFO - 	at java.base/java.util.ArrayList.grow(Unknown Source)
+[2026-02-26T06:40:06.068+0000] {docker.py:438} INFO - 	at java.base/java.util.ArrayList.grow(Unknown Source)
+[2026-02-26T06:40:06.070+0000] {docker.py:438} INFO - 	at java.base/java.util.ArrayList.add(Unknown Source)
+[2026-02-26T06:40:06.070+0000] {docker.py:438} INFO - 	at java.base/java.util.ArrayList.add(Unknown Source)
+[2026-02-26T06:40:06.073+0000] {docker.py:438} INFO - 	at org.apache.parquet.bytes.CapacityByteArrayOutputStream.addSlab(CapacityByteArrayOutputStream.java:194)
+[2026-02-26T06:40:06.073+0000] {docker.py:438} INFO - 	at org.apache.parquet.bytes.CapacityByteArrayOutputStream.write(CapacityByteArrayOutputStream.java:223)
+[2026-02-26T06:40:06.074+0000] {docker.py:438} INFO - 	at org.apache.parquet.bytes.LittleEndianDataOutputStream.write(LittleEndianDataOutputStream.java:73)
+[2026-02-26T06:40:06.074+0000] {docker.py:438} INFO - 	at java.base/java.io.OutputStream.write(Unknown Source)
+[2026-02-26T06:40:06.075+0000] {docker.py:438} INFO - 	at org.apache.parquet.io.api.Binary$ByteArrayBackedBinary.writeTo(Binary.java:306)
+[2026-02-26T06:40:06.075+0000] {docker.py:438} INFO - 	at org.apache.parquet.column.values.plain.FixedLenByteArrayPlainValuesWriter.writeBytes(FixedLenByteArrayPlainValuesWriter.java:60)
+[2026-02-26T06:40:06.075+0000] {docker.py:438} INFO - 	at org.apache.parquet.column.values.dictionary.DictionaryValuesWriter$PlainFixedLenArrayDictionaryValuesWriter.toDictPageAndClose(DictionaryValuesWriter.java:329)
+[2026-02-26T06:40:06.076+0000] {docker.py:438} INFO - 	at org.apache.parquet.column.values.fallback.FallbackValuesWriter.toDictPageAndClose(FallbackValuesWriter.java:109)
+[2026-02-26T06:40:06.076+0000] {docker.py:438} INFO - 	at org.apache.parquet.column.impl.ColumnWriterBase.finalizeColumnChunk(ColumnWriterBase.java:308)
+[2026-02-26T06:40:06.076+0000] {docker.py:438} INFO - 	at org.apache.parquet.column.impl.ColumnWriteStoreBase.flush(ColumnWriteStoreBase.java:188)
+[2026-02-26T06:40:06.076+0000] {docker.py:438} INFO - 	at org.apache.parquet.column.impl.ColumnWriteStoreV1.flush(ColumnWriteStoreV1.java:29)
+[2026-02-26T06:40:06.077+0000] {docker.py:438} INFO - 	at org.apache.parquet.hadoop.InternalParquetRecordWriter.flushRowGroupToStore(InternalParquetRecordWriter.java:185)
+[2026-02-26T06:40:06.077+0000] {docker.py:438} INFO - 	at org.apache.parquet.hadoop.InternalParquetRecordWriter.close(InternalParquetRecordWriter.java:124)
+[2026-02-26T06:40:06.077+0000] {docker.py:438} INFO - 	at org.apache.parquet.hadoop.ParquetRecordWriter.close(ParquetRecordWriter.java:164)
+[2026-02-26T06:40:06.078+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.parquet.ParquetOutputWriter.close(ParquetOutputWriter.scala:41)
+[2026-02-26T06:40:06.078+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.releaseCurrentWriter(FileFormatDataWriter.scala:64)
+[2026-02-26T06:40:06.079+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.releaseResources(FileFormatDataWriter.scala:75)
+[2026-02-26T06:40:06.079+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.commit(FileFormatDataWriter.scala:105)
+[2026-02-26T06:40:06.079+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter
+[2026-02-26T06:40:06.080+0000] {docker.py:438} INFO - $.$anonfun$executeTask$1(FileFormatWriter.scala:404)
+[2026-02-26T06:40:06.081+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$$$Lambda$1334/0x0000000840bcd840.apply(Unknown Source)
+[2026-02-26T06:40:06.082+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+[2026-02-26T06:40:06.082+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeTask(FileFormatWriter.scala:410)
+[2026-02-26T06:40:06.082+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.WriteFilesExec.$anonfun$doExecuteWrite$1(WriteFiles.scala:100)
+[2026-02-26T06:40:06.084+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.WriteFilesExec$$Lambda$1153/0x0000000840a32040.apply(Unknown Source)
+[2026-02-26T06:40:06.084+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+[2026-02-26T06:40:06.085+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+[2026-02-26T06:40:06.086+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD$$Lambda$706/0x0000000840694c40.apply(Unknown Source)
+[2026-02-26T06:40:12.058+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/0 is now EXITED (Command exited with code 50)
+[2026-02-26T06:40:12.099+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO StandaloneSchedulerBackend: Executor app-20260226063851-0015/0 removed: Command exited with code 50
+[2026-02-26T06:40:12.126+0000] {docker.py:438} INFO - 26/02/26 06:40:12 ERROR TaskSchedulerImpl: Lost executor 0 on 172.18.0.13: Command exited with code 50
+[2026-02-26T06:40:12.203+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 15.0 in stage 1.0 (TID 55) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.207+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 24.0 in stage 1.0 (TID 64) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.208+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 9.0 in stage 1.0 (TID 49) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.214+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 0.0 in stage 1.0 (TID 40) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.217+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 18.0 in stage 1.0 (TID 58) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.221+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 12.0 in stage 1.0 (TID 52) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.229+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 3.0 in stage 1.0 (TID 43) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.230+0000] {docker.py:438} INFO - 26/02/26 06:40:12 WARN TaskSetManager: Lost task 21.0 in stage 1.0 (TID 61) (172.18.0.13 executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:40:12.287+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO DAGScheduler: Executor lost: 0 (epoch 0)
+[2026-02-26T06:40:12.370+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO BlockManagerMasterEndpoint: Trying to remove executor 0 from BlockManagerMaster.
+[2026-02-26T06:40:12.384+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(0, 172.18.0.13, 40711, None)
+[2026-02-26T06:40:12.386+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO BlockManagerMaster: Removed 0 successfully in removeExecutor
+[2026-02-26T06:40:12.389+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO DAGScheduler: Shuffle files lost for executor: 0 (epoch 0)
+[2026-02-26T06:40:12.989+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/3 on worker-20260226051614-172.18.0.13-39801 (172.18.0.13:39801) with 8 core(s)
+[2026-02-26T06:40:12.995+0000] {docker.py:438} INFO - 26/02/26 06:40:12 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/3 on hostPort 172.18.0.13:39801 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:40:14.627+0000] {docker.py:438} INFO - 26/02/26 06:40:14 INFO TaskSetManager: Starting task 21.1 in stage 1.0 (TID 65) (172.18.0.14, executor 2, partition 21, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:14.628+0000] {docker.py:438} INFO - 26/02/26 06:40:14 WARN TaskSetManager: Lost task 17.0 in stage 1.0 (TID 57) (172.18.0.14 executor 2): java.lang.OutOfMemoryError: Java heap space
+[2026-02-26T06:40:15.006+0000] {docker.py:438} INFO - 26/02/26 06:40:15 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/3 is now RUNNING
+[2026-02-26T06:40:18.321+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/2 is now EXITED (Command exited with code 52)
+[2026-02-26T06:40:18.322+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO StandaloneSchedulerBackend: Executor app-20260226063851-0015/2 removed: Command exited with code 52
+[2026-02-26T06:40:18.324+0000] {docker.py:438} INFO - 26/02/26 06:40:18 ERROR TaskSchedulerImpl: Lost executor 2 on 172.18.0.14: Command exited with code 52
+[2026-02-26T06:40:18.326+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 21.1 in stage 1.0 (TID 65) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.328+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 20.0 in stage 1.0 (TID 60) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.329+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 5.0 in stage 1.0 (TID 45) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.329+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 14.0 in stage 1.0 (TID 54) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.330+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 23.0 in stage 1.0 (TID 63) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.330+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 8.0 in stage 1.0 (TID 48) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.338+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 2.0 in stage 1.0 (TID 42) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.340+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 11.0 in stage 1.0 (TID 51) (172.18.0.14 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:18.349+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO DAGScheduler: Executor lost: 2 (epoch 1)
+[2026-02-26T06:40:18.349+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO BlockManagerMasterEndpoint: Trying to remove executor 2 from BlockManagerMaster.
+[2026-02-26T06:40:18.350+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(2, 172.18.0.14, 35735, None)
+[2026-02-26T06:40:18.350+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO BlockManagerMaster: Removed 2 successfully in removeExecutor
+[2026-02-26T06:40:18.350+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO DAGScheduler: Shuffle files lost for executor: 2 (epoch 1)
+[2026-02-26T06:40:18.415+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/4 on worker-20260226051615-172.18.0.14-34319 (172.18.0.14:34319) with 8 core(s)
+[2026-02-26T06:40:18.421+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/4 on hostPort 172.18.0.14:34319 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:40:18.591+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO TaskSetManager: Starting task 11.1 in stage 1.0 (TID 66) (172.18.0.15, executor 1, partition 11, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:18.646+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO TaskSetManager: Starting task 2.1 in stage 1.0 (TID 67) (172.18.0.15, executor 1, partition 2, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:18.650+0000] {docker.py:438} INFO - 26/02/26 06:40:18 INFO TaskSetManager: Lost task 4.0 in stage 1.0 (TID 44) on 172.18.0.15, executor 1: java.lang.OutOfMemoryError (Java heap space) [duplicate 1]
+[2026-02-26T06:40:18.656+0000] {docker.py:438} INFO - 26/02/26 06:40:18 WARN TaskSetManager: Lost task 13.0 in stage 1.0 (TID 53) (172.18.0.15 executor 1): java.lang.IllegalArgumentException: Self-suppression not permitted
+[2026-02-26T06:40:18.656+0000] {docker.py:438} INFO - 	at java.base/java.lang.Throwable.addSuppressed(Unknown Source)
+[2026-02-26T06:40:18.658+0000] {docker.py:438} INFO - 	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:174)
+[2026-02-26T06:40:18.659+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-02-26T06:40:18.659+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-02-26T06:40:18.660+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-02-26T06:40:18.660+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-02-26T06:40:18.661+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-02-26T06:40:18.662+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-02-26T06:40:18.662+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-02-26T06:40:18.663+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-02-26T06:40:18.663+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:40:18.664+0000] {docker.py:438} INFO - Caused by: java.lang.OutOfMemoryError: Java heap space
+[2026-02-26T06:40:21.546+0000] {docker.py:438} INFO - 26/02/26 06:40:21 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/4 is now RUNNING
+[2026-02-26T06:40:22.145+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/1 is now EXITED (Command exited with code 52)
+[2026-02-26T06:40:22.146+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO StandaloneSchedulerBackend: Executor app-20260226063851-0015/1 removed: Command exited with code 52
+[2026-02-26T06:40:22.149+0000] {docker.py:438} INFO - 26/02/26 06:40:22 ERROR TaskSchedulerImpl: Lost executor 1 on 172.18.0.15: Command exited with code 52
+[2026-02-26T06:40:22.149+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/5 on worker-20260226051615-172.18.0.15-39243 (172.18.0.15:39243) with 8 core(s)
+[2026-02-26T06:40:22.152+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/5 on hostPort 172.18.0.15:39243 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:40:22.153+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 10.0 in stage 1.0 (TID 50) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.154+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 1.0 in stage 1.0 (TID 41) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.154+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 19.0 in stage 1.0 (TID 59) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.160+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 22.0 in stage 1.0 (TID 62) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.161+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 7.0 in stage 1.0 (TID 47) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.162+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 16.0 in stage 1.0 (TID 56) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.163+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 2.1 in stage 1.0 (TID 67) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.164+0000] {docker.py:438} INFO - 26/02/26 06:40:22 WARN TaskSetManager: Lost task 11.1 in stage 1.0 (TID 66) (172.18.0.15 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:40:22.164+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO DAGScheduler: Executor lost: 1 (epoch 2)
+[2026-02-26T06:40:22.165+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO BlockManagerMasterEndpoint: Trying to remove executor 1 from BlockManagerMaster.
+[2026-02-26T06:40:22.165+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(1, 172.18.0.15, 44997, None)
+[2026-02-26T06:40:22.166+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO BlockManagerMaster: Removed 1 successfully in removeExecutor
+[2026-02-26T06:40:22.166+0000] {docker.py:438} INFO - 26/02/26 06:40:22 INFO DAGScheduler: Shuffle files lost for executor: 1 (epoch 2)
+[2026-02-26T06:40:23.279+0000] {docker.py:438} INFO - 26/02/26 06:40:23 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/5 is now RUNNING
+[2026-02-26T06:40:24.734+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.13:39368) with ID 3,  ResourceProfileId 0
+[2026-02-26T06:40:24.836+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.13:39201 with 434.4 MiB RAM, BlockManagerId(3, 172.18.0.13, 39201, None)
+[2026-02-26T06:40:24.923+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 11.2 in stage 1.0 (TID 68) (172.18.0.13, executor 3, partition 11, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.926+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 2.2 in stage 1.0 (TID 69) (172.18.0.13, executor 3, partition 2, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.927+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 16.1 in stage 1.0 (TID 70) (172.18.0.13, executor 3, partition 16, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.929+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 7.1 in stage 1.0 (TID 71) (172.18.0.13, executor 3, partition 7, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.932+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 22.1 in stage 1.0 (TID 72) (172.18.0.13, executor 3, partition 22, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.934+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 19.1 in stage 1.0 (TID 73) (172.18.0.13, executor 3, partition 19, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.936+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 1.1 in stage 1.0 (TID 74) (172.18.0.13, executor 3, partition 1, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:24.938+0000] {docker.py:438} INFO - 26/02/26 06:40:24 INFO TaskSetManager: Starting task 10.1 in stage 1.0 (TID 75) (172.18.0.13, executor 3, partition 10, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:25.467+0000] {docker.py:438} INFO - 26/02/26 06:40:25 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.13:39201 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:40:26.156+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.14:52870) with ID 4,  ResourceProfileId 0
+[2026-02-26T06:40:26.364+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.14:43825 with 434.4 MiB RAM, BlockManagerId(4, 172.18.0.14, 43825, None)
+[2026-02-26T06:40:26.505+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 13.1 in stage 1.0 (TID 76) (172.18.0.14, executor 4, partition 13, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.506+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 4.1 in stage 1.0 (TID 77) (172.18.0.14, executor 4, partition 4, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.507+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 8.1 in stage 1.0 (TID 78) (172.18.0.14, executor 4, partition 8, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.509+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 23.1 in stage 1.0 (TID 79) (172.18.0.14, executor 4, partition 23, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.511+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 14.1 in stage 1.0 (TID 80) (172.18.0.14, executor 4, partition 14, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.513+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 5.1 in stage 1.0 (TID 81) (172.18.0.14, executor 4, partition 5, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.515+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 20.1 in stage 1.0 (TID 82) (172.18.0.14, executor 4, partition 20, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.518+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO TaskSetManager: Starting task 21.2 in stage 1.0 (TID 83) (172.18.0.14, executor 4, partition 21, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:26.903+0000] {docker.py:438} INFO - 26/02/26 06:40:26 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.14:43825 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:40:28.094+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.15:60744) with ID 5,  ResourceProfileId 0
+[2026-02-26T06:40:28.249+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.15:41953 with 434.4 MiB RAM, BlockManagerId(5, 172.18.0.15, 41953, None)
+[2026-02-26T06:40:28.434+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 17.1 in stage 1.0 (TID 84) (172.18.0.15, executor 5, partition 17, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.465+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 3.1 in stage 1.0 (TID 85) (172.18.0.15, executor 5, partition 3, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.472+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 12.1 in stage 1.0 (TID 86) (172.18.0.15, executor 5, partition 12, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.480+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 18.1 in stage 1.0 (TID 87) (172.18.0.15, executor 5, partition 18, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.481+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 0.1 in stage 1.0 (TID 88) (172.18.0.15, executor 5, partition 0, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.482+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 9.1 in stage 1.0 (TID 89) (172.18.0.15, executor 5, partition 9, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.484+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 24.1 in stage 1.0 (TID 90) (172.18.0.15, executor 5, partition 24, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.487+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO TaskSetManager: Starting task 15.1 in stage 1.0 (TID 91) (172.18.0.15, executor 5, partition 15, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:40:28.761+0000] {docker.py:438} INFO - 26/02/26 06:40:28 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.13:39201 (size: 35.0 KiB, free: 434.3 MiB)
+[2026-02-26T06:40:29.091+0000] {docker.py:438} INFO - 26/02/26 06:40:29 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.15:41953 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:40:30.094+0000] {docker.py:438} INFO - 26/02/26 06:40:30 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.14:43825 (size: 35.0 KiB, free: 434.3 MiB)
+[2026-02-26T06:40:32.311+0000] {docker.py:438} INFO - 26/02/26 06:40:32 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.15:41953 (size: 35.0 KiB, free: 434.3 MiB)
+[2026-02-26T06:41:25.508+0000] {docker.py:438} INFO - 26/02/26 06:41:25 INFO TaskSetManager: Starting task 6.1 in stage 1.0 (TID 92) (172.18.0.15, executor 5, partition 6, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:25.509+0000] {docker.py:438} INFO - 26/02/26 06:41:25 WARN TaskSetManager: Lost task 0.1 in stage 1.0 (TID 88) (172.18.0.15 executor 5): java.lang.OutOfMemoryError: Java heap space
+[2026-02-26T06:41:27.923+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/5 is now EXITED (Command exited with code 52)
+[2026-02-26T06:41:27.924+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO StandaloneSchedulerBackend: Executor app-20260226063851-0015/5 removed: Command exited with code 52
+[2026-02-26T06:41:27.924+0000] {docker.py:438} INFO - 26/02/26 06:41:27 ERROR TaskSchedulerImpl: Lost executor 5 on 172.18.0.15: Command exited with code 52
+[2026-02-26T06:41:27.931+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 6.1 in stage 1.0 (TID 92) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.932+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 12.1 in stage 1.0 (TID 86) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.934+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 9.1 in stage 1.0 (TID 89) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.934+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 15.1 in stage 1.0 (TID 91) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.935+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 3.1 in stage 1.0 (TID 85) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.936+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 18.1 in stage 1.0 (TID 87) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.937+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 24.1 in stage 1.0 (TID 90) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.939+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/6 on worker-20260226051615-172.18.0.15-39243 (172.18.0.15:39243) with 8 core(s)
+[2026-02-26T06:41:27.939+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/6 on hostPort 172.18.0.15:39243 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:41:27.943+0000] {docker.py:438} INFO - 26/02/26 06:41:27 WARN TaskSetManager: Lost task 17.1 in stage 1.0 (TID 84) (172.18.0.15 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:27.943+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO DAGScheduler: Executor lost: 5 (epoch 3)
+[2026-02-26T06:41:27.944+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO BlockManagerMasterEndpoint: Trying to remove executor 5 from BlockManagerMaster.
+[2026-02-26T06:41:27.944+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(5, 172.18.0.15, 41953, None)
+[2026-02-26T06:41:27.945+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO BlockManagerMaster: Removed 5 successfully in removeExecutor
+[2026-02-26T06:41:27.945+0000] {docker.py:438} INFO - 26/02/26 06:41:27 INFO DAGScheduler: Shuffle files lost for executor: 5 (epoch 3)
+[2026-02-26T06:41:28.294+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/6 is now RUNNING
+[2026-02-26T06:41:28.906+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TransportChannelHandler: Exception in connection from /172.18.0.13:39368
+[2026-02-26T06:41:28.907+0000] {docker.py:438} INFO - java.io.IOException: Connection reset by peer
+[2026-02-26T06:41:28.907+0000] {docker.py:438} INFO - 	at java.base/sun.nio.ch.FileDispatcherImpl.read0(Native Method)
+[2026-02-26T06:41:28.908+0000] {docker.py:438} INFO - 	at java.base/sun.nio.ch.SocketDispatcher.read(Unknown Source)
+[2026-02-26T06:41:28.908+0000] {docker.py:438} INFO - 	at java.base/sun.nio.ch.IOUtil.readIntoNativeBuffer(Unknown Source)
+[2026-02-26T06:41:28.909+0000] {docker.py:438} INFO - 	at java.base/sun.nio.ch.IOUtil.read(Unknown Source)
+[2026-02-26T06:41:28.909+0000] {docker.py:438} INFO - 	at java.base/sun.nio.ch.IOUtil.read(Unknown Source)
+[2026-02-26T06:41:28.910+0000] {docker.py:438} INFO - 	at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source)
+[2026-02-26T06:41:28.910+0000] {docker.py:438} INFO - 	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:254)
+[2026-02-26T06:41:28.910+0000] {docker.py:438} INFO - 	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+[2026-02-26T06:41:28.911+0000] {docker.py:438} INFO - 	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:357)
+[2026-02-26T06:41:28.918+0000] {docker.py:438} INFO - 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+[2026-02-26T06:41:28.919+0000] {docker.py:438} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+[2026-02-26T06:41:28.920+0000] {docker.py:438} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+[2026-02-26T06:41:28.921+0000] {docker.py:438} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+[2026-02-26T06:41:28.924+0000] {docker.py:438} INFO - 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+[2026-02-26T06:41:28.925+0000] {docker.py:438} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+[2026-02-26T06:41:28.925+0000] {docker.py:438} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2026-02-26T06:41:28.926+0000] {docker.py:438} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2026-02-26T06:41:28.928+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:41:28.929+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/3 is now EXITED (Command exited with code 52)
+[2026-02-26T06:41:28.929+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO StandaloneSchedulerBackend: Executor app-20260226063851-0015/3 removed: Command exited with code 52
+[2026-02-26T06:41:28.930+0000] {docker.py:438} INFO - 26/02/26 06:41:28 ERROR TaskSchedulerImpl: Lost executor 3 on 172.18.0.13: Command exited with code 52
+[2026-02-26T06:41:28.931+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 11.2 in stage 1.0 (TID 68) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.931+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/7 on worker-20260226051614-172.18.0.13-39801 (172.18.0.13:39801) with 8 core(s)
+[2026-02-26T06:41:28.932+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/7 on hostPort 172.18.0.13:39801 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:41:28.933+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 7.1 in stage 1.0 (TID 71) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.935+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 1.1 in stage 1.0 (TID 74) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.935+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 19.1 in stage 1.0 (TID 73) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.936+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 16.1 in stage 1.0 (TID 70) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.936+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 2.2 in stage 1.0 (TID 69) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.941+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 22.1 in stage 1.0 (TID 72) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.945+0000] {docker.py:438} INFO - 26/02/26 06:41:28 WARN TaskSetManager: Lost task 10.1 in stage 1.0 (TID 75) (172.18.0.13 executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Command exited with code 52
+[2026-02-26T06:41:28.945+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO DAGScheduler: Executor lost: 3 (epoch 4)
+[2026-02-26T06:41:28.946+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO BlockManagerMasterEndpoint: Trying to remove executor 3 from BlockManagerMaster.
+[2026-02-26T06:41:28.946+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(3, 172.18.0.13, 39201, None)
+[2026-02-26T06:41:28.947+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO BlockManagerMaster: Removed 3 successfully in removeExecutor
+[2026-02-26T06:41:28.947+0000] {docker.py:438} INFO - 26/02/26 06:41:28 INFO DAGScheduler: Shuffle files lost for executor: 3 (epoch 4)
+[2026-02-26T06:41:29.268+0000] {docker.py:438} INFO - 26/02/26 06:41:29 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/7 is now RUNNING
+[2026-02-26T06:41:35.394+0000] {docker.py:438} INFO - 26/02/26 06:41:35 WARN TaskSetManager: Lost task 8.1 in stage 1.0 (TID 78) (172.18.0.14 executor 4): java.lang.IllegalArgumentException: Self-suppression not permitted
+[2026-02-26T06:41:35.395+0000] {docker.py:438} INFO - 	at java.base/java.lang.Throwable.addSuppressed(Unknown Source)
+[2026-02-26T06:41:35.395+0000] {docker.py:438} INFO - 	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:174)
+[2026-02-26T06:41:35.396+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-02-26T06:41:35.396+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-02-26T06:41:35.396+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-02-26T06:41:35.397+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-02-26T06:41:35.397+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-02-26T06:41:35.397+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-02-26T06:41:35.398+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-02-26T06:41:35.398+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-02-26T06:41:35.398+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:41:35.399+0000] {docker.py:438} INFO - Caused by: java.lang.OutOfMemoryError: Java heap space
+[2026-02-26T06:41:35.404+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Starting task 8.2 in stage 1.0 (TID 93) (172.18.0.14, executor 4, partition 8, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:35.422+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Starting task 10.2 in stage 1.0 (TID 94) (172.18.0.14, executor 4, partition 10, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:35.428+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Lost task 21.2 in stage 1.0 (TID 83) on 172.18.0.14, executor 4: java.lang.IllegalArgumentException (Self-suppression not permitted) [duplicate 1]
+[2026-02-26T06:41:35.482+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Starting task 21.3 in stage 1.0 (TID 95) (172.18.0.14, executor 4, partition 21, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:35.518+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Starting task 22.2 in stage 1.0 (TID 96) (172.18.0.14, executor 4, partition 22, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:35.540+0000] {docker.py:438} INFO - 26/02/26 06:41:35 WARN TaskSetManager: Lost task 5.1 in stage 1.0 (TID 81) (172.18.0.14 executor 4): java.lang.NoClassDefFoundError: Could not initialize class org.apache.spark.SparkThrowableHelper$
+[2026-02-26T06:41:35.544+0000] {docker.py:438} INFO - 	at org.apache.spark.SparkException.<init>(SparkException.scala:56)
+[2026-02-26T06:41:35.544+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:774)
+[2026-02-26T06:41:35.545+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeTask(FileFormatWriter.scala:420)
+[2026-02-26T06:41:35.546+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.WriteFilesExec.$anonfun$doExecuteWrite$1(WriteFiles.scala:100)
+[2026-02-26T06:41:35.546+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+[2026-02-26T06:41:35.546+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+[2026-02-26T06:41:35.547+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-02-26T06:41:35.547+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+[2026-02-26T06:41:35.547+0000] {docker.py:438} INFO - 	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+[2026-02-26T06:41:35.548+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+[2026-02-26T06:41:35.549+0000] {docker.py:438} INFO - 	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+[2026-02-26T06:41:35.550+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-02-26T06:41:35.550+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-02-26T06:41:35.551+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-02-26T06:41:35.552+0000] {docker.py:438} INFO - 	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-02-26T06:41:35.553+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-02-26T06:41:35.554+0000] {docker.py:438} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-02-26T06:41:35.554+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-02-26T06:41:35.554+0000] {docker.py:438} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-02-26T06:41:35.555+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:41:35.556+0000] {docker.py:438} INFO - 
+[2026-02-26T06:41:35.558+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Lost task 13.1 in stage 1.0 (TID 76) on 172.18.0.14, executor 4: java.lang.IllegalArgumentException (Self-suppression not permitted) [duplicate 2]
+[2026-02-26T06:41:35.558+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Starting task 13.2 in stage 1.0 (TID 97) (172.18.0.14, executor 4, partition 13, PROCESS_LOCAL, 8220 bytes) 
+[2026-02-26T06:41:35.559+0000] {docker.py:438} INFO - 26/02/26 06:41:35 INFO TaskSetManager: Lost task 20.1 in stage 1.0 (TID 82) on 172.18.0.14, executor 4: java.lang.IllegalArgumentException (Self-suppression not permitted) [duplicate 3]
+[2026-02-26T06:41:36.312+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.15:53460) with ID 6,  ResourceProfileId 0
+[2026-02-26T06:41:36.491+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.15:46439 with 434.4 MiB RAM, BlockManagerId(6, 172.18.0.15, 46439, None)
+[2026-02-26T06:41:36.594+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 20.2 in stage 1.0 (TID 98) (172.18.0.15, executor 6, partition 20, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.596+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 5.2 in stage 1.0 (TID 99) (172.18.0.15, executor 6, partition 5, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.600+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 2.3 in stage 1.0 (TID 100) (172.18.0.15, executor 6, partition 2, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.605+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 16.2 in stage 1.0 (TID 101) (172.18.0.15, executor 6, partition 16, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.609+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 19.2 in stage 1.0 (TID 102) (172.18.0.15, executor 6, partition 19, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.618+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 1.2 in stage 1.0 (TID 103) (172.18.0.15, executor 6, partition 1, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.622+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 7.2 in stage 1.0 (TID 104) (172.18.0.15, executor 6, partition 7, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.629+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO TaskSetManager: Starting task 11.3 in stage 1.0 (TID 105) (172.18.0.15, executor 6, partition 11, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:36.912+0000] {docker.py:438} INFO - 26/02/26 06:41:36 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.13:36912) with ID 7,  ResourceProfileId 0
+[2026-02-26T06:41:37.106+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.13:46467 with 434.4 MiB RAM, BlockManagerId(7, 172.18.0.13, 46467, None)
+[2026-02-26T06:41:37.218+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 17.2 in stage 1.0 (TID 106) (172.18.0.13, executor 7, partition 17, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.220+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 24.2 in stage 1.0 (TID 107) (172.18.0.13, executor 7, partition 24, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.221+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 18.2 in stage 1.0 (TID 108) (172.18.0.13, executor 7, partition 18, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.222+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 3.2 in stage 1.0 (TID 109) (172.18.0.13, executor 7, partition 3, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.223+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 15.2 in stage 1.0 (TID 110) (172.18.0.13, executor 7, partition 15, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.225+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 9.2 in stage 1.0 (TID 111) (172.18.0.13, executor 7, partition 9, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.226+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 12.2 in stage 1.0 (TID 112) (172.18.0.13, executor 7, partition 12, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.230+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSetManager: Starting task 6.2 in stage 1.0 (TID 113) (172.18.0.13, executor 7, partition 6, PROCESS_LOCAL, 8220 bytes)
+[2026-02-26T06:41:37.397+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/4 is now EXITED (Command exited with code 50)
+[2026-02-26T06:41:37.398+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO StandaloneSchedulerBackend: Executor app-20260226063851-0015/4 removed: Command exited with code 50
+[2026-02-26T06:41:37.399+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260226063851-0015/8 on worker-20260226051615-172.18.0.14-34319 (172.18.0.14:34319) with 8 core(s)
+[2026-02-26T06:41:37.399+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO StandaloneSchedulerBackend: Granted executor ID app-20260226063851-0015/8 on hostPort 172.18.0.14:34319 with 8 core(s), 1024.0 MiB RAM
+[2026-02-26T06:41:37.400+0000] {docker.py:438} INFO - 26/02/26 06:41:37 ERROR TaskSchedulerImpl: Lost executor 4 on 172.18.0.14: Command exited with code 50
+[2026-02-26T06:41:37.400+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 21.3 in stage 1.0 (TID 95) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.402+0000] {docker.py:438} INFO - 26/02/26 06:41:37 ERROR TaskSetManager: Task 21 in stage 1.0 failed 4 times; aborting job
+[2026-02-26T06:41:37.406+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 4.1 in stage 1.0 (TID 77) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.406+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 14.1 in stage 1.0 (TID 80) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.407+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 10.2 in stage 1.0 (TID 94) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.409+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 13.2 in stage 1.0 (TID 97) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.410+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 23.1 in stage 1.0 (TID 79) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.410+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 22.2 in stage 1.0 (TID 96) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.411+0000] {docker.py:438} INFO - 26/02/26 06:41:37 WARN TaskSetManager: Lost task 8.2 in stage 1.0 (TID 93) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.413+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSchedulerImpl: Cancelling stage 1
+[2026-02-26T06:41:37.415+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage cancelled: Job aborted due to stage failure: Task 21 in stage 1.0 failed 4 times, most recent failure: Lost task 21.3 in stage 1.0 (TID 95) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.415+0000] {docker.py:438} INFO - Driver stacktrace:
+[2026-02-26T06:41:37.437+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO TaskSchedulerImpl: Stage 1 was cancelled
+[2026-02-26T06:41:37.439+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO DAGScheduler: ResultStage 1 (parquet at <unknown>:0) failed in 134.695 s due to Job aborted due to stage failure: Task 21 in stage 1.0 failed 4 times, most recent failure: Lost task 21.3 in stage 1.0 (TID 95) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.440+0000] {docker.py:438} INFO - Driver stacktrace:
+[2026-02-26T06:41:37.447+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO DAGScheduler: Job 1 failed: parquet at <unknown>:0, took 134.712118 s
+[2026-02-26T06:41:37.457+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO DAGScheduler: Executor lost: 4 (epoch 5)
+[2026-02-26T06:41:37.458+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO BlockManagerMasterEndpoint: Trying to remove executor 4 from BlockManagerMaster.
+[2026-02-26T06:41:37.460+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(4, 172.18.0.14, 43825, None)
+[2026-02-26T06:41:37.461+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO BlockManagerMaster: Removed 4 successfully in removeExecutor
+[2026-02-26T06:41:37.462+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO DAGScheduler: Shuffle files lost for executor: 4 (epoch 5)
+[2026-02-26T06:41:37.463+0000] {docker.py:438} INFO - 26/02/26 06:41:37 ERROR FileFormatWriter: Aborting job aac6e390-d050-4204-864f-d8910321d869.
+[2026-02-26T06:41:37.463+0000] {docker.py:438} INFO - org.apache.spark.SparkException: Job aborted due to stage failure: Task 21 in stage 1.0 failed 4 times, most recent failure: Lost task 21.3 in stage 1.0 (TID 95) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:37.464+0000] {docker.py:438} INFO - Driver stacktrace:
+[2026-02-26T06:41:37.464+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+[2026-02-26T06:41:37.465+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+[2026-02-26T06:41:37.465+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+[2026-02-26T06:41:37.466+0000] {docker.py:438} INFO - 	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+[2026-02-26T06:41:37.466+0000] {docker.py:438} INFO - 	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+[2026-02-26T06:41:37.466+0000] {docker.py:438} INFO - 	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+[2026-02-26T06:41:37.467+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+[2026-02-26T06:41:37.467+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+[2026-02-26T06:41:37.468+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+[2026-02-26T06:41:37.468+0000] {docker.py:438} INFO - 	at scala.Option.foreach(Option.scala:407)
+[2026-02-26T06:41:37.468+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+[2026-02-26T06:41:37.469+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+[2026-02-26T06:41:37.469+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+[2026-02-26T06:41:37.469+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+[2026-02-26T06:41:37.470+0000] {docker.py:438} INFO - 	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+[2026-02-26T06:41:37.470+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+[2026-02-26T06:41:37.470+0000] {docker.py:438} INFO - 	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2398)
+[2026-02-26T06:41:37.471+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$4(FileFormatWriter.scala:307)
+[2026-02-26T06:41:37.471+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:271)
+[2026-02-26T06:41:37.471+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:304)
+[2026-02-26T06:41:37.472+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:190)
+[2026-02-26T06:41:37.472+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.InsertIntoHadoopFsRelationCommand.run(InsertIntoHadoopFsRelationCommand.scala:190)
+[2026-02-26T06:41:37.472+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.DataWritingCommandExec.sideEffectResult$lzycompute(commands.scala:113)
+[2026-02-26T06:41:37.473+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.DataWritingCommandExec.sideEffectResult(commands.scala:111)
+[2026-02-26T06:41:37.473+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.DataWritingCommandExec.executeCollect(commands.scala:125)
+[2026-02-26T06:41:37.474+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
+[2026-02-26T06:41:37.474+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+[2026-02-26T06:41:37.474+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+[2026-02-26T06:41:37.475+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+[2026-02-26T06:41:37.475+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+[2026-02-26T06:41:37.476+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+[2026-02-26T06:41:37.476+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
+[2026-02-26T06:41:37.476+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
+[2026-02-26T06:41:37.477+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
+[2026-02-26T06:41:37.477+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
+[2026-02-26T06:41:37.478+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
+[2026-02-26T06:41:37.478+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
+[2026-02-26T06:41:37.479+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.l
+[2026-02-26T06:41:37.479+0000] {docker.py:438} INFO - ogical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
+[2026-02-26T06:41:37.480+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
+[2026-02-26T06:41:37.480+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+[2026-02-26T06:41:37.480+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+[2026-02-26T06:41:37.481+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
+[2026-02-26T06:41:37.481+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
+[2026-02-26T06:41:37.482+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
+[2026-02-26T06:41:37.482+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
+[2026-02-26T06:41:37.483+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
+[2026-02-26T06:41:37.483+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:859)
+[2026-02-26T06:41:37.483+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:388)
+[2026-02-26T06:41:37.484+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:361)
+[2026-02-26T06:41:37.484+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:240)
+[2026-02-26T06:41:37.484+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:792)
+[2026-02-26T06:41:37.485+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-02-26T06:41:37.485+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+[2026-02-26T06:41:37.486+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+[2026-02-26T06:41:37.486+0000] {docker.py:438} INFO - 	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+[2026-02-26T06:41:37.486+0000] {docker.py:438} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-02-26T06:41:37.487+0000] {docker.py:438} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-02-26T06:41:37.487+0000] {docker.py:438} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-02-26T06:41:37.488+0000] {docker.py:438} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-02-26T06:41:37.488+0000] {docker.py:438} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-02-26T06:41:37.488+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-02-26T06:41:37.489+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-02-26T06:41:37.489+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:41:37.505+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260226063851-0015/8 is now RUNNING
+[2026-02-26T06:41:37.624+0000] {docker.py:438} INFO - 26/02/26 06:41:37 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.13:46467 (size: 80.2 KiB, free: 434.3 MiB)
+[2026-02-26T06:41:38.093+0000] {docker.py:438} INFO - Traceback (most recent call last):
+[2026-02-26T06:41:38.094+0000] {docker.py:438} INFO -   File "/work/jobs/job_review__landing__ingest_full.py", line 58, in <module>
+[2026-02-26T06:41:38.138+0000] {docker.py:438} INFO - main()
+[2026-02-26T06:41:38.139+0000] {docker.py:438} INFO -   File "/work/jobs/job_review__landing__ingest_full.py", line 51, in main
+[2026-02-26T06:41:38.140+0000] {docker.py:438} INFO - out_df.write.mode("overwrite").parquet(hdfs_out)
+[2026-02-26T06:41:38.141+0000] {docker.py:438} INFO -   File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1721, in parquet
+[2026-02-26T06:41:38.163+0000] {docker.py:438} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+[2026-02-26T06:41:38.164+0000] {docker.py:438} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2026-02-26T06:41:38.166+0000] {docker.py:438} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-02-26T06:41:38.172+0000] {docker.py:438} INFO - py4j.protocol.Py4JJavaError
+[2026-02-26T06:41:38.221+0000] {docker.py:438} INFO - :
+[2026-02-26T06:41:38.222+0000] {docker.py:438} INFO - An error occurred while calling o80.parquet.
+[2026-02-26T06:41:38.223+0000] {docker.py:438} INFO - : org.apache.spark.SparkException: Job aborted due to stage failure: Task 21 in stage 1.0 failed 4 times, most recent failure: Lost task 21.3 in stage 1.0 (TID 95) (172.18.0.14 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Command exited with code 50
+[2026-02-26T06:41:38.223+0000] {docker.py:438} INFO - Driver stacktrace:
+[2026-02-26T06:41:38.223+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+[2026-02-26T06:41:38.224+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+[2026-02-26T06:41:38.224+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+[2026-02-26T06:41:38.225+0000] {docker.py:438} INFO - 	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+[2026-02-26T06:41:38.227+0000] {docker.py:438} INFO - 	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+[2026-02-26T06:41:38.229+0000] {docker.py:438} INFO - 	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+[2026-02-26T06:41:38.230+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+[2026-02-26T06:41:38.231+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+[2026-02-26T06:41:38.232+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+[2026-02-26T06:41:38.234+0000] {docker.py:438} INFO - 	at scala.Option.foreach(Option.scala:407)
+[2026-02-26T06:41:38.235+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+[2026-02-26T06:41:38.235+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+[2026-02-26T06:41:38.236+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+[2026-02-26T06:41:38.236+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+[2026-02-26T06:41:38.236+0000] {docker.py:438} INFO - 	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+[2026-02-26T06:41:38.237+0000] {docker.py:438} INFO - 	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+[2026-02-26T06:41:38.237+0000] {docker.py:438} INFO - 	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2398)
+[2026-02-26T06:41:38.237+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$4(FileFormatWriter.scala:307)
+[2026-02-26T06:41:38.238+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:271)
+[2026-02-26T06:41:38.238+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:304)
+[2026-02-26T06:41:38.238+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:190)
+[2026-02-26T06:41:38.239+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.InsertIntoHadoopFsRelationCommand.run(InsertIntoHadoopFsRelationCommand.scala:190)
+[2026-02-26T06:41:38.239+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.DataWritingCommandExec.sideEffectResult$lzycompute(commands.scala:113)
+[2026-02-26T06:41:38.239+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.DataWritingCommandExec.sideEffectResult(commands.scala:111)
+[2026-02-26T06:41:38.239+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.DataWritingCommandExec.executeCollect(commands.scala:125)
+[2026-02-26T06:41:38.240+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
+[2026-02-26T06:41:38.240+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$with
+[2026-02-26T06:41:38.240+0000] {docker.py:438} INFO - NewExecutionId$6(SQLExecution.scala:125)
+[2026-02-26T06:41:38.241+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+[2026-02-26T06:41:38.242+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+[2026-02-26T06:41:38.242+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+[2026-02-26T06:41:38.243+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+[2026-02-26T06:41:38.243+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
+[2026-02-26T06:41:38.243+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
+[2026-02-26T06:41:38.244+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
+[2026-02-26T06:41:38.244+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
+[2026-02-26T06:41:38.244+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
+[2026-02-26T06:41:38.245+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
+[2026-02-26T06:41:38.245+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
+[2026-02-26T06:41:38.245+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
+[2026-02-26T06:41:38.246+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+[2026-02-26T06:41:38.246+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+[2026-02-26T06:41:38.246+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
+[2026-02-26T06:41:38.246+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
+[2026-02-26T06:41:38.247+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
+[2026-02-26T06:41:38.247+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
+[2026-02-26T06:41:38.247+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
+[2026-02-26T06:41:38.248+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:859)
+[2026-02-26T06:41:38.248+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:388)
+[2026-02-26T06:41:38.249+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:361)
+[2026-02-26T06:41:38.249+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:240)
+[2026-02-26T06:41:38.249+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:792)
+[2026-02-26T06:41:38.249+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-02-26T06:41:38.250+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+[2026-02-26T06:41:38.250+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+[2026-02-26T06:41:38.251+0000] {docker.py:438} INFO - 	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+[2026-02-26T06:41:38.251+0000] {docker.py:438} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-02-26T06:41:38.251+0000] {docker.py:438} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-02-26T06:41:38.252+0000] {docker.py:438} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-02-26T06:41:38.252+0000] {docker.py:438} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-02-26T06:41:38.253+0000] {docker.py:438} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-02-26T06:41:38.253+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-02-26T06:41:38.253+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-02-26T06:41:38.254+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-02-26T06:41:39.216+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO SparkContext: Invoking stop() from shutdown hook
+[2026-02-26T06:41:39.218+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-02-26T06:41:39.403+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO SparkUI: Stopped Spark web UI at http://172.18.0.18:4040
+[2026-02-26T06:41:39.438+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO StandaloneSchedulerBackend: Shutting down all executors
+[2026-02-26T06:41:39.439+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+[2026-02-26T06:41:39.622+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-02-26T06:41:39.678+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO MemoryStore: MemoryStore cleared
+[2026-02-26T06:41:39.679+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO BlockManager: BlockManager stopped
+[2026-02-26T06:41:39.683+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-02-26T06:41:39.691+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-02-26T06:41:39.709+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO SparkContext: Successfully stopped SparkContext
+[2026-02-26T06:41:39.710+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO ShutdownHookManager: Shutdown hook called
+[2026-02-26T06:41:39.712+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-bdc36ee5-31d5-4503-a8a1-ce2329536b71
+[2026-02-26T06:41:39.716+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-d59d93d2-3915-4f4c-a06b-eef6dc3dcf23/pyspark-1447fad5-d46e-4765-8ffc-cf6e923fc905
+[2026-02-26T06:41:39.726+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-d59d93d2-3915-4f4c-a06b-eef6dc3dcf23
+[2026-02-26T06:41:39.748+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+[2026-02-26T06:41:39.748+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+[2026-02-26T06:41:39.749+0000] {docker.py:438} INFO - 26/02/26 06:41:39 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+[2026-02-26T06:41:40.567+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-26T06:41:40.582+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/docker/operators/docker.py", line 513, in execute
+    return self._run_image()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/docker/operators/docker.py", line 384, in _run_image
+    return self._run_image_with_mounts(self.mounts, add_tmp_variable=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/docker/operators/docker.py", line 446, in _run_image_with_mounts
+    raise DockerContainerFailedException(f"Docker container failed: {result!r}", logs=log_lines)
+airflow.providers.docker.exceptions.DockerContainerFailedException: Docker container failed: {'StatusCode': 1}
+[2026-02-26T06:41:40.601+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=yelp__review__mvp, task_id=spark__landing__review__ingest_full, run_id=manual__2026-02-26T06:38:45.674263+00:00, execution_date=20260226T063845, start_date=20260226T063846, end_date=20260226T064140
+[2026-02-26T06:41:40.628+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 43 for task spark__landing__review__ingest_full (Docker container failed: {'StatusCode': 1}; 2638)
+[2026-02-26T06:41:40.644+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-02-26T06:41:40.681+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-26T06:41:40.688+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,131 @@
+[2026-02-26T05:00:38.524+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-26T05:00:38.564+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: yelp__business__mvp.spark__landing__business__ingest_full manual__2026-02-26T04:58:15.786900+00:00 [queued]>
+[2026-02-26T05:00:38.573+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: yelp__business__mvp.spark__landing__business__ingest_full manual__2026-02-26T04:58:15.786900+00:00 [queued]>
+[2026-02-26T05:00:38.574+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-02-26T05:00:38.594+0000] {taskinstance.py:2330} INFO - Executing <Task(DockerOperator): spark__landing__business__ingest_full> on 2026-02-26 04:58:15.786900+00:00
+[2026-02-26T05:00:38.600+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'yelp__business__mvp', 'spark__landing__business__ingest_full', 'manual__2026-02-26T04:58:15.786900+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/yelp__business__mvp.py', '--cfg-path', '/tmp/tmpqjbmytgu']
+[2026-02-26T05:00:38.603+0000] {standard_task_runner.py:91} INFO - Job 27: Subtask spark__landing__business__ingest_full
+[2026-02-26T05:00:38.603+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=1734) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-02-26T05:00:38.604+0000] {standard_task_runner.py:64} INFO - Started process 1735 to run task
+[2026-02-26T05:00:38.661+0000] {task_command.py:426} INFO - Running <TaskInstance: yelp__business__mvp.spark__landing__business__ingest_full manual__2026-02-26T04:58:15.786900+00:00 [running]> on host ***-scheduler
+[2026-02-26T05:00:38.763+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='yelp__business__mvp' AIRFLOW_CTX_TASK_ID='spark__landing__business__ingest_full' AIRFLOW_CTX_EXECUTION_DATE='2026-02-26T04:58:15.786900+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-26T04:58:15.786900+00:00'
+[2026-02-26T05:00:38.764+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-26T05:00:38.816+0000] {docker.py:367} INFO - Starting docker container from image datalab-spark-master:latest
+[2026-02-26T05:00:39.188+0000] {docker.py:438} INFO - [spark] app_name=yelp__business__mvp::spark__landing__business__ingest_full
+[2026-02-26T05:00:39.189+0000] {docker.py:438} INFO - [spark] master=spark://spark-master:7077
+[2026-02-26T05:00:39.189+0000] {docker.py:438} INFO - [spark] driver_host=172.18.0.18
+[2026-02-26T05:00:39.504+0000] {docker.py:438} INFO - Error: Unrecognized option: --s3-prefix
+[2026-02-26T05:00:40.817+0000] {docker.py:438} INFO - Usage: spark-submit [options] <app jar | python file | R file> [app arguments]
+[2026-02-26T05:00:40.817+0000] {docker.py:438} INFO - Usage: spark-submit --kill [submission ID] --master [spark://...]
+[2026-02-26T05:00:40.818+0000] {docker.py:438} INFO - Usage: spark-submit --status [submission ID] --master [spark://...]
+[2026-02-26T05:00:40.818+0000] {docker.py:438} INFO - Usage: spark-submit run-example [options] example-class [example args]
+[2026-02-26T05:00:40.844+0000] {docker.py:438} INFO - Options:
+[2026-02-26T05:00:40.845+0000] {docker.py:438} INFO -   --master MASTER_URL         spark://host:port, mesos://host:port, yarn,
+[2026-02-26T05:00:40.845+0000] {docker.py:438} INFO -                               k8s://https://host:port, or local (Default: local[*]).
+[2026-02-26T05:00:40.846+0000] {docker.py:438} INFO -   --deploy-mode DEPLOY_MODE   Whether to launch the driver program locally ("client") or
+[2026-02-26T05:00:40.847+0000] {docker.py:438} INFO -                               on one of the worker machines inside the cluster ("cluster")
+[2026-02-26T05:00:40.847+0000] {docker.py:438} INFO -                               (Default: client).
+[2026-02-26T05:00:40.848+0000] {docker.py:438} INFO -   --class CLASS_NAME          Your application's main class (for Java / Scala apps).
+[2026-02-26T05:00:40.848+0000] {docker.py:438} INFO -   --name NAME                 A name of your application.
+[2026-02-26T05:00:40.849+0000] {docker.py:438} INFO -   --jars JARS                 Comma-separated list of jars to include on the driver
+[2026-02-26T05:00:40.849+0000] {docker.py:438} INFO -                               and executor classpaths.
+[2026-02-26T05:00:40.850+0000] {docker.py:438} INFO -   --packages                  Comma-separated list of maven coordinates of jars to include
+[2026-02-26T05:00:40.850+0000] {docker.py:438} INFO -                               on the driver and executor classpaths. Will search the local
+[2026-02-26T05:00:40.850+0000] {docker.py:438} INFO -                               maven repo, then maven central and any additional remote
+[2026-02-26T05:00:40.851+0000] {docker.py:438} INFO -                               repositories given by --repositories. The format for the
+[2026-02-26T05:00:40.851+0000] {docker.py:438} INFO -                               coordinates should be groupId:artifactId:version.
+[2026-02-26T05:00:40.852+0000] {docker.py:438} INFO -   --exclude-packages          Comma-separated list of groupId:artifactId, to exclude while
+[2026-02-26T05:00:40.852+0000] {docker.py:438} INFO -                               resolving the dependencies provided in --packages to avoid
+[2026-02-26T05:00:40.852+0000] {docker.py:438} INFO -                               dependency conflicts.
+[2026-02-26T05:00:40.853+0000] {docker.py:438} INFO -   --repositories              Comma-separated list of additional remote repositories to
+[2026-02-26T05:00:40.853+0000] {docker.py:438} INFO -                               search for the maven coordinates given with --packages.
+[2026-02-26T05:00:40.854+0000] {docker.py:438} INFO -   --py-files PY_FILES         Comma-separated list of .zip, .egg, or .py files to place
+[2026-02-26T05:00:40.854+0000] {docker.py:438} INFO -                               on the PYTHONPATH for Python apps.
+[2026-02-26T05:00:40.855+0000] {docker.py:438} INFO -   --files FILES               Comma-separated list of files to be placed in the working
+[2026-02-26T05:00:40.855+0000] {docker.py:438} INFO -                               directory of each executor. File paths of these files
+[2026-02-26T05:00:40.855+0000] {docker.py:438} INFO -                               in executors can be accessed via SparkFiles.get(fileName).
+[2026-02-26T05:00:40.856+0000] {docker.py:438} INFO -   --archives ARCHIVES         Comma-separated list of archives to be extracted into the
+[2026-02-26T05:00:40.856+0000] {docker.py:438} INFO -                               working directory of each executor.
+[2026-02-26T05:00:40.857+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.857+0000] {docker.py:438} INFO -   --conf, -c PROP=VALUE       Arbitrary Spark configuration property.
+[2026-02-26T05:00:40.857+0000] {docker.py:438} INFO -   --properties-file FILE      Path to a file from which to load extra properties. If not
+[2026-02-26T05:00:40.858+0000] {docker.py:438} INFO -                               specified, this will look for conf/spark-defaults.conf.
+[2026-02-26T05:00:40.859+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.859+0000] {docker.py:438} INFO -   --driver-memory MEM         Memory for driver (e.g. 1000M, 2G) (Default: 1024M).
+[2026-02-26T05:00:40.860+0000] {docker.py:438} INFO -   --driver-java-options       Extra Java options to pass to the driver.
+[2026-02-26T05:00:40.860+0000] {docker.py:438} INFO -   --driver-library-path       Extra library path entries to pass to the driver.
+[2026-02-26T05:00:40.861+0000] {docker.py:438} INFO -   --driver-class-path         Extra class path entries to pass to the driver. Note that
+[2026-02-26T05:00:40.861+0000] {docker.py:438} INFO -                               jars added with --jars are automatically included in the
+[2026-02-26T05:00:40.862+0000] {docker.py:438} INFO -                               classpath.
+[2026-02-26T05:00:40.862+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.862+0000] {docker.py:438} INFO -   --executor-memory MEM       Memory per executor (e.g. 1000M, 2G) (Default: 1G).
+[2026-02-26T05:00:40.863+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.863+0000] {docker.py:438} INFO -   --proxy-user NAME           User to impersonate when submitting the application.
+[2026-02-26T05:00:40.864+0000] {docker.py:438} INFO -                               This argument does not work with --principal / --keytab.
+[2026-02-26T05:00:40.864+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.864+0000] {docker.py:438} INFO -   --help, -h                  Show this help message and exit.
+[2026-02-26T05:00:40.865+0000] {docker.py:438} INFO -   --verbose, -v               Print additional debug output.
+[2026-02-26T05:00:40.866+0000] {docker.py:438} INFO -   --version,                  Print the version of current Spark.
+[2026-02-26T05:00:40.866+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.867+0000] {docker.py:438} INFO -  Spark Connect only:
+[2026-02-26T05:00:40.867+0000] {docker.py:438} INFO -    --remote CONNECT_URL       URL to connect to the server for Spark Connect, e.g.,
+[2026-02-26T05:00:40.868+0000] {docker.py:438} INFO -                               sc://host:port. --master and --deploy-mode cannot be set
+[2026-02-26T05:00:40.868+0000] {docker.py:438} INFO -                               together with this option. This option is experimental, and
+[2026-02-26T05:00:40.869+0000] {docker.py:438} INFO -                               might change between minor releases.
+[2026-02-26T05:00:40.869+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.870+0000] {docker.py:438} INFO -  Cluster deploy mode only:
+[2026-02-26T05:00:40.870+0000] {docker.py:438} INFO -   --driver-cores NUM          Number of cores used by the driver, only in cluster mode
+[2026-02-26T05:00:40.870+0000] {docker.py:438} INFO -                               (Default: 1).
+[2026-02-26T05:00:40.871+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.871+0000] {docker.py:438} INFO -  Spark standalone or Mesos with cluster deploy mode only:
+[2026-02-26T05:00:40.872+0000] {docker.py:438} INFO -   --supervise                 If given, restarts the driver on failure.
+[2026-02-26T05:00:40.872+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.873+0000] {docker.py:438} INFO -  Spark standalone, Mesos or K8s with cluster deploy mode only:
+[2026-02-26T05:00:40.873+0000] {docker.py:438} INFO -   --kill SUBMISSION_ID        If given, kills the driver specified.
+[2026-02-26T05:00:40.873+0000] {docker.py:438} INFO -   --status SUBMISSION_ID
+[2026-02-26T05:00:40.874+0000] {docker.py:438} INFO - If given, requests the status of the driver specified.
+[2026-02-26T05:00:40.874+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.874+0000] {docker.py:438} INFO -  Spark standalone and Mesos only:
+[2026-02-26T05:00:40.875+0000] {docker.py:438} INFO -   --total-executor-cores NUM  Total cores for all executors.
+[2026-02-26T05:00:40.875+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.875+0000] {docker.py:438} INFO -  Spark standalone, YARN and Kubernetes only:
+[2026-02-26T05:00:40.876+0000] {docker.py:438} INFO -   --executor-cores NUM        Number of cores used by each executor. (Default: 1 in
+[2026-02-26T05:00:40.876+0000] {docker.py:438} INFO -                               YARN and K8S modes, or all available cores on the worker
+[2026-02-26T05:00:40.877+0000] {docker.py:438} INFO -                               in standalone mode).
+[2026-02-26T05:00:40.877+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.877+0000] {docker.py:438} INFO -  Spark on YARN and Kubernetes only:
+[2026-02-26T05:00:40.878+0000] {docker.py:438} INFO -   --num-executors NUM         Number of executors to launch (Default: 2).
+[2026-02-26T05:00:40.878+0000] {docker.py:438} INFO -                               If dynamic allocation is enabled, the initial number of
+[2026-02-26T05:00:40.879+0000] {docker.py:438} INFO -                               executors will be at least NUM.
+[2026-02-26T05:00:40.879+0000] {docker.py:438} INFO -   --principal PRINCIPAL       Principal to be used to login to KDC.
+[2026-02-26T05:00:40.880+0000] {docker.py:438} INFO -   --keytab KEYTAB             The full path to the file that contains the keytab for the
+[2026-02-26T05:00:40.880+0000] {docker.py:438} INFO -                               principal specified above.
+[2026-02-26T05:00:40.881+0000] {docker.py:438} INFO - 
+[2026-02-26T05:00:40.881+0000] {docker.py:438} INFO -  Spark on YARN only:
+[2026-02-26T05:00:40.882+0000] {docker.py:438} INFO -   --queue QUEUE_NAME          The YARN queue to submit to (Default: "default").
+[2026-02-26T05:00:41.266+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-26T05:00:41.280+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/docker/operators/docker.py", line 513, in execute
+    return self._run_image()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/docker/operators/docker.py", line 384, in _run_image
+    return self._run_image_with_mounts(self.mounts, add_tmp_variable=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/docker/operators/docker.py", line 446, in _run_image_with_mounts
+    raise DockerContainerFailedException(f"Docker container failed: {result!r}", logs=log_lines)
+airflow.providers.docker.exceptions.DockerContainerFailedException: Docker container failed: {'StatusCode': 1}
+[2026-02-26T05:00:41.286+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=yelp__business__mvp, task_id=spark__landing__business__ingest_full, run_id=manual__2026-02-26T04:58:15.786900+00:00, execution_date=20260226T045815, start_date=20260226T050038, end_date=20260226T050041
+[2026-02-26T05:00:41.301+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 27 for task spark__landing__business__ingest_full (Docker container failed: {'StatusCode': 1}; 1735)
+[2026-02-26T05:00:41.308+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-02-26T05:00:41.337+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-26T05:00:41.342+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
