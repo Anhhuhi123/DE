@@ -1,11 +1,10 @@
-
 # DataLab — Local Data Platform Reference (Spark + Airflow + ClickHouse)
 
 ## Architecture TL;DR
 
 DataLab implements a simplified analytical data platform that runs entirely locally.
 
-```
+```text
 data/ → MinIO → Spark ↔ Hive Tables (HDFS) → ClickHouse → Superset
                      ↑
                    Airflow
@@ -17,7 +16,7 @@ Raw dataset files are uploaded to **MinIO (S3)**.
 - **Hive tables stored on HDFS** (structured / curated layer)
 - **ClickHouse** (analytical serving layer)
 
-Spark can both **write and read Hive tables**, enabling multi‑stage data pipelines.
+Spark can both **write and read Hive tables**, enabling multi-stage data pipelines.
 
 **Airflow** orchestrates Spark jobs, and **Superset** is used for data exploration and dashboards.
 
@@ -27,7 +26,7 @@ Spark can both **write and read Hive tables**, enabling multi‑stage data pipel
 
 DataLab is a local analytical data platform designed for experimenting with modern data stack components.
 
-The platform implements an end‑to‑end analytical pipeline:
+The platform implements an end-to-end analytical pipeline:
 
 MinIO (S3) → Spark ↔ Hive Tables (HDFS) → ClickHouse → Superset
 
@@ -44,50 +43,46 @@ The diagram below shows the logical layers of the platform.
 ```mermaid
 flowchart LR
 
-subgraph Data Sources
-A[Yelp Dataset]
-end
+  subgraph DS["Data Sources"]
+    A["Yelp Dataset"]
+  end
 
-subgraph Raw Storage
-B[MinIO / S3 Raw Data Lake]
-end
+  subgraph RS["Raw Storage"]
+    B["MinIO / S3 Raw Data Lake"]
+  end
 
-subgraph Processing
-C[Spark Standalone Cluster]
-end
+  subgraph PR["Processing"]
+    C["Spark Standalone Cluster"]
+  end
 
-subgraph Curated Storage
-D[Hive Tables (HDFS)]
-end
+  subgraph CS["Curated Storage"]
+    D["Hive Tables (HDFS)"]
+  end
 
-subgraph Metadata
-M[Hive Metastore]
-end
+  subgraph MD["Metadata"]
+    M["Hive Metastore"]
+  end
 
-subgraph Serving Layer
-E[ClickHouse Analytical DB]
-end
+  subgraph SV["Serving Layer"]
+    E["ClickHouse Analytical DB"]
+  end
 
-subgraph Orchestration
-F[Airflow Scheduler]
-end
+  subgraph ORC["Orchestration"]
+    F["Airflow Scheduler"]
+  end
 
-subgraph BI Layer
-G[Superset Dashboards]
-end
+  subgraph BI["BI Layer"]
+    G["Superset Dashboards"]
+  end
 
-A --> B
-B --> C
-
-C --> D
-D --> C
-
-D --> M
-
-C --> E
-E --> G
-
-F --> C
+  A --> B
+  B --> C
+  C --> D
+  D --> C
+  D -. metadata .-> M
+  C --> E
+  E --> G
+  F --> C
 ```
 
 ---
@@ -175,7 +170,7 @@ The platform processes data using the following pipeline:
 3. **Raw data storage**  
    Files are stored in the data lake using a structured layout:
 
-```
+```text
 s3a://raw/yelp/business/full/business.json
 s3a://raw/yelp/review/full/review.json
 ```
@@ -196,13 +191,13 @@ s3a://raw/yelp/review/full/review.json
 
 ## Project Goals
 
-This project explores how a modern analytical platform can be assembled from open‑source components.
+This project explores how a modern analytical platform can be assembled from open-source components.
 
 Key goals:
 
 - reproducible local data platform
 - clear separation of **raw, curated, and serving layers**
-- Spark‑based data pipelines
+- Spark-based data pipelines
 - orchestration using Airflow
 - analytical serving via ClickHouse
 - BI layer using Superset
@@ -219,3 +214,245 @@ Key goals:
 - Apache Airflow
 - ClickHouse
 - Apache Superset
+
+---
+
+## Dataset
+
+This project uses the **Yelp Open Dataset** as a sample analytical workload.
+
+Dataset source:
+
+https://business.yelp.com/data/resources/open-dataset/
+
+Required files:
+
+```text
+business.json
+review.json
+```
+
+Place the files in the `data` directory in the repository root:
+
+```text
+data/
+├── business.json
+└── review.json
+```
+
+These files will be automatically uploaded to MinIO during platform bootstrap.
+
+---
+
+# Quick Start
+
+1. Place dataset files in the repository:
+
+```text
+data/business.json
+data/review.json
+```
+
+2. Start the platform
+
+```bash
+docker compose up -d
+```
+
+3. Verify services
+
+```bash
+docker compose ps
+```
+
+4. Initialize database schemas
+
+Hive:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose exec hiveserver2 \
+  beeline -u jdbc:hive2://localhost:10000/default \
+  -f /workspace/ddl/01_hive_up.sql
+```
+
+ClickHouse:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose exec -T clickhouse \
+  clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
+```
+
+The platform is now ready for running Spark pipelines and exploring data in Superset.
+
+---
+
+# Prerequisites
+
+Install:
+
+- Docker
+- Docker Compose
+
+Verify installation:
+
+```bash
+docker --version
+docker compose version
+```
+
+---
+
+# Repository Structure
+
+```text
+datalab/
+├── docker-compose.yml
+├── .env
+├── data
+│   ├── business.json
+│   └── review.json
+├── ddl
+│   ├── 01_hive_up.sql
+│   └── 02_clickhouse_up.sql
+├── airflow
+│   ├── dags
+│   └── jobs
+├── spark
+└── conf
+```
+
+---
+
+# Verify Running Services
+
+```bash
+docker compose ps
+```
+
+---
+
+# Check MinIO Bootstrap
+
+The `minio-init` container prepares the object storage and uploads the initial dataset.
+
+```bash
+docker compose logs minio-init
+```
+
+---
+
+# Service Endpoints
+
+After the platform starts, the following services are available:
+
+| Service | URL |
+|--------|-----|
+| MinIO API | http://localhost:9000 |
+| MinIO Console | http://localhost:9001 |
+| Spark Master UI | http://localhost:8081 |
+| Airflow | http://localhost:8088 |
+| Superset | http://localhost:8089 |
+| ClickHouse HTTP | http://localhost:8123 |
+
+---
+
+# Default Credentials
+
+| Service | Username | Password |
+|--------|----------|----------|
+| MinIO | minioadmin | minioadmin123 |
+| Airflow | admin | admin |
+| Superset | admin | admin |
+
+---
+
+# Initialize Database Schemas
+
+The DDL scripts are located in the `ddl` directory:
+
+```text
+ddl/
+├── 01_hive_up.sql
+└── 02_clickhouse_up.sql
+```
+
+These scripts create the required databases and tables used by Spark jobs and Superset dashboards.
+
+## Initialize Hive Schema
+
+For Git Bash on Windows:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose exec hiveserver2 \
+  beeline -u jdbc:hive2://localhost:10000/default \
+  -f /workspace/ddl/01_hive_up.sql
+```
+
+For Linux/macOS:
+
+```bash
+docker compose exec hiveserver2 \
+  beeline -u jdbc:hive2://localhost:10000/default \
+  -f /workspace/ddl/01_hive_up.sql
+```
+
+## Initialize ClickHouse Schema
+
+For Git Bash on Windows:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose exec -T clickhouse \
+  clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
+```
+
+For Linux/macOS:
+
+```bash
+docker compose exec -T clickhouse \
+  clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
+```
+
+---
+
+# Data Lake Layout
+
+```text
+raw/
+└── yelp/
+    ├── business/
+    │   ├── full/
+    │   └── increment/
+    └── review/
+        ├── full/
+        └── increment/
+```
+
+Example object paths:
+
+```text
+s3a://raw/yelp/business/full/business.json
+s3a://raw/yelp/review/full/review.json
+```
+
+---
+
+# Stop the Platform
+
+```bash
+docker compose down
+```
+
+---
+
+# Reset the Environment
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+---
+
+# License
+
+This project uses the Yelp Open Dataset under its respective license.
