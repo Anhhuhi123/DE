@@ -133,12 +133,28 @@ Airflow Task → Docker Container (Spark Client) → spark-submit → Spark Clus
 
 This approach provides several benefits:
 
-- **Execution isolation** — each job runs in its own container environment
+- **Execution isolation** — each job runs in an isolated container environment
 - **Reproducibility** — the runtime environment is defined by the container image
-- **Operational clarity** — Spark applications are submitted explicitly through `spark-submit`
-- **Production-like architecture** — similar job submission patterns are commonly used in production data platforms
+- **Explicit job submission** — Spark applications are submitted via `spark-submit`
+- **Production-like architecture** — similar execution patterns are used in many production data platforms
 
-In this model, Airflow acts purely as an **orchestration layer**, while the Spark cluster performs all distributed data processing.
+In this model:
+
+- **Airflow** acts as the orchestration layer
+- **Docker containers** provide an isolated runtime environment for each job
+- **Spark Standalone** performs distributed data processing
+
+This approach provides execution isolation, reproducible runtime environments, and mirrors job submission patterns commonly used in production data platforms.
+
+---
+
+## Spark Job Packaging
+
+Spark applications in DataLab are implemented as standalone Python scripts located in the repository.
+
+Airflow tasks reference these scripts and execute them inside the Spark client container using `spark-submit`.
+
+This structure keeps Spark job logic separated from orchestration code and makes the pipeline easier to maintain and extend.
 
 ---
 
