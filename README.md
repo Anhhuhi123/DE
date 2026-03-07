@@ -28,11 +28,11 @@ DataLab is a local analytical data platform designed for experimenting with mode
 
 The platform implements an end-to-end analytical pipeline:
 
-MinIO (S3) → Spark ↔ Hive Tables (HDFS) → ClickHouse → Superset
+MinIO (S3) → Spark → Hive (HDFS) → ClickHouse → Superset
 
-Airflow orchestrates Spark jobs running on a Spark Standalone cluster.
+Spark workloads are executed as containerized jobs orchestrated by Airflow. Each Airflow task launches a Docker-based Spark client that submits the job to the Spark Standalone cluster using `spark-submit`.
 
-The project focuses on reproducible local infrastructure, transparent data flows, and a modular architecture that can be extended with additional data sources and processing pipelines. The platform is intended as a playground for building and testing data pipelines and platform patterns used in production data systems.
+The project focuses on reproducible local infrastructure, transparent data flows, and modular data pipelines that mirror patterns used in production data platforms.
 
 ---
 
