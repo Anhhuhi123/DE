@@ -1,5 +1,12 @@
 # DataLab — Local Data Platform Reference (Spark + Airflow + ClickHouse)
 
+*A reproducible local stack for building and testing modern data pipelines.*
+
+DataLab is a local reference implementation of a modern analytical data platform built with open-source components.
+
+The project demonstrates how common data infrastructure systems can be combined into a reproducible end-to-end analytics stack running entirely on a local machine.
+
+
 ## Architecture TL;DR
 
 DataLab implements a simplified analytical data platform that runs entirely locally.
