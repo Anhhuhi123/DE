@@ -59,16 +59,17 @@ data/ business.json review.json
 
 Example repository structure:
 
-. ├── docker-compose.yml 
-  ├── .env 
-  ├── data  │ 
-            ├── business.json 
-            └── review.json 
-  ├── airflow |
-              ├── dags
-              └── jobs
-  ├── spark 
-  └── conf
+.
+├── docker-compose.yml
+├── .env
+├── data
+│ ├── business.json
+│ └── review.json
+├── airflow
+│ ├── dags
+│ └── jobs
+├── spark
+└── conf
 
 These files will be automatically uploaded to MinIO during platform
 bootstrap.
