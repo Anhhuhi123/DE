@@ -6,6 +6,12 @@ DataLab is a local reference implementation of a modern analytical data platform
 
 The project demonstrates how common data infrastructure systems can be combined into a reproducible end-to-end analytics stack running entirely on a local machine.
 
+The entire platform can be started locally with a single command:
+
+```bash
+docker compose up -d
+```
+
 
 ## Architecture TL;DR
 
