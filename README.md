@@ -1,6 +1,26 @@
 
 # DataLab — Local Data Platform Reference (Spark + Airflow + ClickHouse)
 
+## Architecture TL;DR
+
+DataLab implements a simplified analytical data platform that runs entirely locally.
+
+```
+data/ → MinIO → Spark → Hive / ClickHouse → Superset
+                     ↑
+                   Airflow
+```
+
+Raw dataset files are uploaded to **MinIO (S3)**.  
+**Spark** reads the data using the **S3A connector**, performs transformations, and writes results to:
+
+- **Hive** (structured storage / intermediate layer)
+- **ClickHouse** (analytical serving layer)
+
+**Airflow** orchestrates Spark jobs, and **Superset** is used for data exploration and dashboards.
+
+---
+
 ## Overview
 
 DataLab is a local analytical data platform designed for experimenting with modern data stack components.
@@ -36,6 +56,38 @@ C --> D[Hive Metastore]
 C --> E[ClickHouse Analytics]
 E --> F[Superset Dashboards]
 ```
+
+---
+
+## Data Pipeline
+
+The platform processes data using the following pipeline:
+
+1. **Dataset ingestion**  
+   Raw Yelp dataset files (`business.json`, `review.json`) are placed in the local `data/` directory.
+
+2. **Object storage bootstrap**  
+   During platform startup, the `minio-init` container uploads the dataset into the MinIO bucket.
+
+3. **Raw data storage**  
+   Files are stored in the data lake using a structured layout:
+
+```
+s3a://raw/yelp/business/full/business.json
+s3a://raw/yelp/review/full/review.json
+```
+
+4. **Distributed processing**  
+   Spark jobs read raw data from MinIO using the **S3A connector**.
+
+5. **Data transformation**  
+   Spark performs transformations and writes results into:
+
+- **Hive tables** (structured layer)
+- **ClickHouse tables** (analytical layer)
+
+6. **Analytics and visualization**  
+   Superset connects to ClickHouse and provides dashboards for exploring the processed data.
 
 ---
 
