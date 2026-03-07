@@ -1,25 +1,31 @@
-# MVP Data Platform (Spark + Airflow + MinIO + Hive + ClickHouse + Superset)
 
-This repository contains a **local MVP data platform environment** built with Docker Compose.
+# DataLab — Local Data Platform Reference (Spark + Airflow + ClickHouse)
 
-The platform demonstrates an end-to-end data pipeline:
+## Overview
 
-S3 (MinIO) → Spark → Hive → ClickHouse → Superset
+DataLab is a local analytical data platform designed for experimenting with modern data stack components.
 
-The environment includes:
+The platform implements an end-to-end analytical pipeline:
 
-- **MinIO** — S3-compatible object storage
-- **Spark Standalone Cluster**
-- **Hive Metastore**
-- **ClickHouse** — analytical database
-- **Airflow** — workflow orchestration
-- **Superset** — BI dashboards
+MinIO (S3) → Spark → Hive → ClickHouse → Superset
 
-The platform processes a subset of the **Yelp Open Dataset**.
+Airflow orchestrates Spark jobs running on a Spark Standalone cluster.
+
+The project focuses on reproducible local infrastructure, transparent data flows, and a modular architecture that can be extended with additional data sources and processing pipelines. The platform is intended as a playground for building and testing data pipelines and platform patterns used in production data systems.
 
 ---
 
-# Architecture
+## Architecture
+
+The platform consists of the following components:
+
+- **MinIO** — object storage used as a raw data lake
+- **Spark Standalone** — distributed data processing engine
+- **Hive Metastore** — metadata catalog
+- **HiveServer2** — SQL interface for Hive
+- **ClickHouse** — analytical storage
+- **Airflow** — workflow orchestration
+- **Superset** — BI and visualization layer
 
 ```mermaid
 flowchart LR
@@ -31,11 +37,98 @@ C --> E[ClickHouse Analytics]
 E --> F[Superset Dashboards]
 ```
 
-Pipeline overview:
+---
 
-```text
-Yelp Dataset → MinIO (S3) → Spark → Hive → ClickHouse → Superset
+## Project Goals
+
+This project explores how a modern analytical platform can be assembled from open-source components.
+
+Key goals:
+
+- reproducible local data platform
+- clear separation of storage, processing and analytics layers
+- Spark-based data pipelines
+- orchestration using Airflow
+- analytical serving via ClickHouse
+- BI layer using Superset
+
+---
+
+## Technology Stack
+
+- Docker / Docker Compose
+- Apache Spark
+- Apache Hive Metastore
+- MinIO (S3 compatible storage)
+- Apache Airflow
+- ClickHouse
+- Apache Superset
+
+---
+
+## Dataset
+
+This project uses the **Yelp Open Dataset** as a sample analytical workload.
+
+Dataset source:
+
+https://business.yelp.com/data/resources/open-dataset/
+
+Required files:
+
 ```
+business.json
+review.json
+```
+
+Place the files in the `data` directory in the repository root:
+
+```
+data/
+├── business.json
+└── review.json
+```
+
+These files will be automatically uploaded to MinIO during platform bootstrap.
+
+---
+
+# Quick Start
+
+1. Place dataset files in the repository:
+
+```
+data/business.json
+data/review.json
+```
+
+2. Start the platform
+
+```bash
+docker compose up -d
+```
+
+3. Verify services
+
+```bash
+docker compose ps
+```
+
+4. Initialize database schemas
+
+Hive:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose exec hiveserver2   beeline -u jdbc:hive2://localhost:10000/default   -f /workspace/ddl/01_hive_up.sql
+```
+
+ClickHouse:
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose exec -T clickhouse   clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
+```
+
+The platform is now ready for running Spark pipelines and exploring data in Superset.
 
 ---
 
@@ -55,32 +148,9 @@ docker compose version
 
 ---
 
-# Dataset
+# Repository Structure
 
-This project uses the **Yelp Open Dataset**.
-
-Download the dataset from:
-
-https://business.yelp.com/data/resources/open-dataset/
-
-From the dataset you need at least the following files:
-
-```text
-business.json
-review.json
 ```
-
-Create a directory named `data` in the repository root and place the files there:
-
-```text
-data/
-├── business.json
-└── review.json
-```
-
-Example repository structure:
-
-```text
 datalab/
 ├── docker-compose.yml
 ├── .env
@@ -97,18 +167,6 @@ datalab/
 └── conf
 ```
 
-These files will be automatically uploaded to MinIO during platform bootstrap.
-
----
-
-# Start the Platform
-
-Start the full data platform stack:
-
-```bash
-docker compose up -d
-```
-
 ---
 
 # Verify Running Services
@@ -122,8 +180,6 @@ docker compose ps
 # Check MinIO Bootstrap
 
 The `minio-init` container prepares the object storage and uploads the initial dataset.
-
-To verify the bootstrap process:
 
 ```bash
 docker compose logs minio-init
@@ -158,11 +214,9 @@ After the platform starts, the following services are available:
 
 # Initialize Database Schemas
 
-After the platform is running, initialize the database schemas for **Hive** and **ClickHouse**.
-
 The DDL scripts are located in the `ddl` directory:
 
-```text
+```
 ddl/
 ├── 01_hive_up.sql
 └── 02_clickhouse_up.sql
@@ -172,49 +226,37 @@ These scripts create the required databases and tables used by Spark jobs and Su
 
 ## Initialize Hive Schema
 
-Run the Hive DDL:
+For Git Bash on Windows:
 
 ```bash
-docker compose exec hive-server bash
+MSYS_NO_PATHCONV=1 docker compose exec hiveserver2   beeline -u jdbc:hive2://localhost:10000/default   -f /workspace/ddl/01_hive_up.sql
 ```
 
-Start the Hive CLI:
+For Linux/macOS:
 
 ```bash
-hive
-```
-
-Execute the schema script:
-
-```sql
-SOURCE /workspace/ddl/01_hive_up.sql;
+docker compose exec hiveserver2   beeline -u jdbc:hive2://localhost:10000/default   -f /workspace/ddl/01_hive_up.sql
 ```
 
 ## Initialize ClickHouse Schema
 
-Enter the ClickHouse container:
+For Git Bash on Windows:
 
 ```bash
-docker compose exec clickhouse bash
+MSYS_NO_PATHCONV=1 docker compose exec -T clickhouse   clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
 ```
 
-Run the ClickHouse client:
+For Linux/macOS:
 
 ```bash
-clickhouse-client
-```
-
-Execute the schema script:
-
-```sql
-SOURCE /workspace/ddl/02_clickhouse_up.sql;
+docker compose exec -T clickhouse   clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
 ```
 
 ---
 
 # Data Lake Layout
 
-```text
+```
 raw/
 └── yelp/
     ├── business/
@@ -227,7 +269,7 @@ raw/
 
 Example object paths:
 
-```text
+```
 s3a://raw/yelp/business/full/business.json
 s3a://raw/yelp/review/full/review.json
 ```
@@ -248,19 +290,6 @@ docker compose down
 docker compose down -v
 docker compose up -d
 ```
-
----
-
-# Project Goal
-
-This repository demonstrates a **production-like local data platform architecture** using open-source components:
-
-- Object storage data lake
-- Distributed processing with Spark
-- Metadata management with Hive
-- Analytical serving with ClickHouse
-- Workflow orchestration with Airflow
-- BI visualization with Superset
 
 ---
 

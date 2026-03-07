@@ -223,6 +223,7 @@ services:
       - "10002:10002"
     volumes:
       - ./conf:/hive_custom_conf:ro
+      - ./ddl:/workspace/ddl:ro      
     environment:
       SERVICE_NAME: hiveserver2
       IS_RESUME: "true"
@@ -601,6 +602,7 @@ services:
       - "9009:9000"   # Native (host 9009, чтобы не конфликтовать с MinIO:9000)
     volumes:
       - clickhouse_data:/var/lib/clickhouse
+      - ./ddl:/workspace/ddl:ro
     environment:
       CLICKHOUSE_DB: analytics
       CLICKHOUSE_USER: analytics
