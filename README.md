@@ -121,7 +121,16 @@ docker compose logs minio-init
 
 # Data Lake Layout
 
-raw/ yelp/ business/ full/ increment/ review/ full/ increment/
+```
+raw/
+└── yelp/
+├── business/
+│ ├── full/
+│ └── increment/
+├── review/
+│ ├── full/
+│ └── increment/
+```
 
 Example paths:
 
