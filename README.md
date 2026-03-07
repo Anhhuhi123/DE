@@ -248,8 +248,8 @@ After the platform starts, the following services are available:
 | MinIO API | http://localhost:9000 |
 | MinIO Console | http://localhost:9001 |
 | Spark Master UI | http://localhost:8081 |
-| Airflow | http://localhost:8080 |
-| Superset | http://localhost:8088 |
+| Airflow | http://localhost:8088 |
+| Superset | http://localhost:8089 |
 | ClickHouse HTTP | http://localhost:8123 |
 
 ---
