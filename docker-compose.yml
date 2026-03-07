@@ -265,19 +265,55 @@ services:
     profiles: ["core"]
     container_name: minio-init
     networks: [datalab]
+    volumes:
+      - ./data:/data:ro
     depends_on:
       minio:
         condition: service_healthy
     entrypoint: >
       /bin/sh -c "
-      set -e;
+      set -eu;
+
+      echo '[minio-init] configuring alias';
       mc alias set local http://minio:9000 minioadmin minioadmin123;
+
+      echo '[minio-init] creating bucket and lake prefixes';
       mc mb -p local/raw || true;
       mc mb -p local/landing || true;
+
+      mc mb -p local/raw/yelp/business/full || true;
+      mc mb -p local/raw/yelp/business/increment || true;
+      mc mb -p local/raw/yelp/review/full || true;
+      mc mb -p local/raw/yelp/review/increment || true;
+
+      echo '[minio-init] setting anonymous download policy for raw bucket';
       mc anonymous set download local/raw || true;
-      echo 'MinIO init done';
+
+      echo '[minio-init] validating source files';
+      [ -s /data/business.json ] || { echo '[minio-init] ERROR: /data/business.json is missing or empty'; exit 2; }
+      [ -s /data/review.json ] || { echo '[minio-init] ERROR: /data/review.json is missing or empty'; exit 2; }
+
+      if mc stat local/raw/yelp/business/full/business.json >/dev/null 2>&1; then
+        echo '[minio-init] business dataset already exists, skipping upload';
+      else
+        echo '[minio-init] uploading business dataset';
+        mc cp /data/business.json local/raw/yelp/business/full/business.json;
+      fi
+
+      if mc stat local/raw/yelp/review/full/review.json >/dev/null 2>&1; then
+        echo '[minio-init] review dataset already exists, skipping upload';
+      else
+        echo '[minio-init] uploading review dataset';
+        mc cp /data/review.json local/raw/yelp/review/full/review.json;
+      fi
+
+      echo '[minio-init] listing uploaded objects';
+      mc ls local/raw/yelp/business/full;
+      mc ls local/raw/yelp/review/full;
+
+      echo '[minio-init] MinIO bootstrap completed successfully';
       "
-    restart: "no"
+    restart: 'no'
 
   # =========================
   # SPARK cluster (profile=spark)
