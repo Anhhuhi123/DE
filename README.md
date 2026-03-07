@@ -120,6 +120,28 @@ C -. metadata .-> M
 
 ---
 
+## Job Execution Model
+
+Spark workloads in DataLab are executed using a containerized execution model orchestrated by Airflow.
+
+Airflow does not run Spark code directly. Instead, each Airflow task launches a short-lived Docker container that acts as a **Spark client**. This container submits the Spark application to the Spark Standalone cluster using `spark-submit`.
+
+Execution flow:
+
+Airflow Task → Docker Container (Spark Client) → spark-submit → Spark Cluster
+
+
+This approach provides several benefits:
+
+- **Execution isolation** — each job runs in its own container environment
+- **Reproducibility** — the runtime environment is defined by the container image
+- **Operational clarity** — Spark applications are submitted explicitly through `spark-submit`
+- **Production-like architecture** — similar job submission patterns are commonly used in production data platforms
+
+In this model, Airflow acts purely as an **orchestration layer**, while the Spark cluster performs all distributed data processing.
+
+---
+
 ## Platform Components
 
 The platform is composed of several logical layers commonly found in modern analytical systems.
