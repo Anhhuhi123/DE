@@ -43,46 +43,41 @@ The diagram below shows the logical layers of the platform.
 ```mermaid
 flowchart LR
 
-  subgraph DS["Data Sources"]
-    A["Yelp Dataset"]
-  end
+%% ---------- DATA PLANE ----------
 
-  subgraph RS["Raw Storage"]
-    B["MinIO / S3 Raw Data Lake"]
-  end
+subgraph DP["Data Plane"]
+direction LR
 
-  subgraph PR["Processing"]
-    C["Spark Standalone Cluster"]
-  end
+A["Yelp Dataset"]
+B["MinIO (S3 Raw Data Lake)"]
+C["Spark Cluster"]
+D["Hive Tables (HDFS Curated Layer)"]
+E["ClickHouse (Serving Layer)"]
+G["Superset"]
 
-  subgraph CS["Curated Storage"]
-    D["Hive Tables (HDFS)"]
-  end
+A --> B
+B --> C
+C --> D
+D --> C
+C --> E
+E --> G
 
-  subgraph MD["Metadata"]
-    M["Hive Metastore"]
-  end
+end
 
-  subgraph SV["Serving Layer"]
-    E["ClickHouse Analytical DB"]
-  end
+%% ---------- CONTROL PLANE ----------
 
-  subgraph ORC["Orchestration"]
-    F["Airflow Scheduler"]
-  end
+subgraph CP["Control Plane"]
+direction TB
 
-  subgraph BI["BI Layer"]
-    G["Superset Dashboards"]
-  end
+F["Airflow (Orchestration)"]
+M["Hive Metastore (Metadata)"]
 
-  A --> B
-  B --> C
-  C --> D
-  D --> C
-  D -. metadata .-> M
-  C --> E
-  E --> G
-  F --> C
+end
+
+%% ---------- CONTROL RELATIONSHIPS ----------
+
+F -. orchestrates .-> C
+C -. metadata .-> M
 ```
 
 ---
