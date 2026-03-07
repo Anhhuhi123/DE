@@ -35,7 +35,7 @@ The project focuses on reproducible local infrastructure, transparent data flows
 
 ---
 
-## Modern Platform Architecture
+## Architecture
 
 The diagram below shows the logical layers of the platform similar to modern production data platforms.
 
@@ -137,30 +137,6 @@ The platform is composed of several logical layers commonly found in modern anal
 - Connects to ClickHouse
 - Provides dashboards and data exploration
 - Used for analytics and visualization
-
----
-
-## Architecture
-
-The platform consists of the following components:
-
-- **MinIO** — object storage used as a raw data lake
-- **Spark Standalone** — distributed data processing engine
-- **Hive Metastore** — metadata catalog
-- **HiveServer2** — SQL interface for Hive
-- **ClickHouse** — analytical storage
-- **Airflow** — workflow orchestration
-- **Superset** — BI and visualization layer
-
-```mermaid
-flowchart LR
-
-A[Yelp Dataset] --> B[MinIO / S3 Raw Layer]
-B --> C[Spark Processing]
-C --> D[Hive Metastore]
-C --> E[ClickHouse Analytics]
-E --> F[Superset Dashboards]
-```
 
 ---
 
