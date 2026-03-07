@@ -61,13 +61,17 @@ E["ClickHouse"]
 G["Superset"]
 end
 
-C["Spark Cluster"]
+C["Spark Processing"]
+P["Spark Publish"]
 
 A --> B
 B --> C
 C --> D
 D --> C
-C --> E
+
+D --> P
+P --> E
+
 E --> G
 
 end
@@ -80,6 +84,7 @@ M["Hive Metastore (Metadata)"]
 end
 
 F -. orchestrates .-> C
+F -. orchestrates .-> P
 C -. metadata .-> M
 ```
 
