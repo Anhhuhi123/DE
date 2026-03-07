@@ -48,6 +48,7 @@ flowchart LR
 %% =========================
 
 subgraph DP["Data Plane"]
+direction LR
 
 subgraph RAW["Raw Layer"]
 A["Yelp Dataset"]
@@ -87,8 +88,11 @@ end
 %% =========================
 
 subgraph CP["Control Plane"]
+direction TB
+
 F["Airflow (Orchestration)"]
 M["Hive Metastore (Metadata)"]
+
 end
 
 F -. orchestrates .-> C
