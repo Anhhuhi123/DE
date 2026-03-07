@@ -81,22 +81,27 @@ bootstrap.
 # Start the Platform
 
 Start the full data platform stack:
-
+```bash
 docker compose up -d
+```
 
 ------------------------------------------------------------------------
 
 # Verify Running Services
-
+```bash
 docker compose ps
-
+```
 ------------------------------------------------------------------------
 
 # Check MinIO Bootstrap
-
+```bash
 docker compose logs minio-init
-
+```
 ------------------------------------------------------------------------
+
+# Service Endpoints
+
+After the platform starts, the following services are available:
 
 | Service | URL |
 |--------|-----|
@@ -111,11 +116,11 @@ docker compose logs minio-init
 
 # Default Credentials
 
-  Service    Username     Password
-  ---------- ------------ ---------------
-  MinIO      minioadmin   minioadmin123
-  Airflow    admin        admin
-  Superset   admin        admin
+| Service | Username | Password |
+|--------|----------|----------|
+| MinIO | minioadmin | minioadmin123 |
+| Airflow | admin | admin |
+| Superset | admin | admin |
 
 ------------------------------------------------------------------------
 
