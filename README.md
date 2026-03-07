@@ -43,7 +43,9 @@ The diagram below shows the logical layers of the platform.
 ```mermaid
 flowchart LR
 
-%% ---------- DATA PLANE ----------
+%% =========================
+%% DATA PLANE
+%% =========================
 
 subgraph DP["Data Plane"]
 
@@ -52,8 +54,16 @@ A["Yelp Dataset"]
 B["MinIO (S3 Raw Data Lake)"]
 end
 
+subgraph PROCESSING["Processing Layer"]
+C["Spark Processing"]
+end
+
 subgraph CURATED["Curated Layer"]
 D["Hive Tables (HDFS)"]
+end
+
+subgraph PUBLICATION["Publication Layer"]
+P["Spark Publish"]
 end
 
 subgraph SERVING["Serving Layer"]
@@ -61,22 +71,20 @@ E["ClickHouse"]
 G["Superset"]
 end
 
-C["Spark Processing"]
-P["Spark Publish"]
-
 A --> B
 B --> C
 C --> D
 D --> C
-
 D --> P
 P --> E
-
 E --> G
 
 end
 
-%% ---------- CONTROL PLANE ----------
+
+%% =========================
+%% CONTROL PLANE
+%% =========================
 
 subgraph CP["Control Plane"]
 F["Airflow (Orchestration)"]
