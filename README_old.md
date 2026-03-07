@@ -35,6 +35,111 @@ The project focuses on reproducible local infrastructure, transparent data flows
 
 ---
 
+## Modern Platform Architecture
+
+The diagram below shows the logical layers of the platform similar to modern production data platforms.
+
+```mermaid
+flowchart LR
+
+subgraph Data Sources
+A[Yelp Dataset]
+end
+
+subgraph Storage Layer
+B[MinIO / S3 Raw Data Lake]
+end
+
+subgraph Processing Layer
+C[Spark Standalone Cluster]
+end
+
+subgraph Metadata Layer
+D[Hive Metastore]
+end
+
+subgraph Serving Layer
+E[ClickHouse Analytical DB]
+end
+
+subgraph Orchestration
+F[Airflow Scheduler]
+end
+
+subgraph BI Layer
+G[Superset Dashboards]
+end
+
+A --> B
+B --> C
+C --> D
+C --> E
+F --> C
+E --> G
+```
+
+---
+
+## Platform Components
+
+The platform is composed of several logical layers commonly found in modern analytical systems.
+
+### Storage Layer
+
+**MinIO (S3 compatible storage)**
+
+- Stores raw dataset files
+- Acts as the data lake for the platform
+- Spark reads data using the S3A connector
+
+### Processing Layer
+
+**Apache Spark (Standalone Cluster)**
+
+- Distributed processing engine
+- Reads raw data from MinIO
+- Performs transformations and aggregations
+- Writes results to Hive and ClickHouse
+
+### Metadata Layer
+
+**Hive Metastore**
+
+- Stores metadata for Spark tables
+- Provides schema management
+- Enables structured access to processed data
+
+**HiveServer2**
+
+- SQL interface for Hive tables
+- Used for schema initialization and validation
+
+### Analytical Serving Layer
+
+**ClickHouse**
+
+- Columnar analytical database
+- Stores processed analytical datasets
+- Optimized for fast OLAP queries
+
+### Orchestration Layer
+
+**Apache Airflow**
+
+- Schedules and orchestrates Spark jobs
+- Manages pipeline execution
+- Coordinates data processing tasks
+
+### Visualization Layer
+
+**Apache Superset**
+
+- Connects to ClickHouse
+- Provides dashboards and data exploration
+- Used for analytics and visualization
+
+---
+
 ## Architecture
 
 The platform consists of the following components:
