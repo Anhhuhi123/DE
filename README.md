@@ -41,8 +41,8 @@ The project focuses on reproducible local infrastructure, transparent data flows
 - Fully local analytical platform deployed with Docker Compose
 - Clear separation of raw, curated, and serving data layers
 - Spark pipelines reading from MinIO and building Hive tables on HDFS
+- Containerized Spark job execution orchestrated by Airflow
 - Multi-stage processing model with curated-to-serving publication into ClickHouse
-- Airflow-based orchestration for Spark workloads
 - Superset integration for dashboards and ad hoc analytics
 
 ---
