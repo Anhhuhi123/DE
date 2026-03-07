@@ -46,14 +46,22 @@ flowchart LR
 %% ---------- DATA PLANE ----------
 
 subgraph DP["Data Plane"]
-direction LR
 
+subgraph RAW["Raw Layer"]
 A["Yelp Dataset"]
 B["MinIO (S3 Raw Data Lake)"]
-C["Spark Cluster"]
-D["Hive Tables (HDFS Curated Layer)"]
-E["ClickHouse (Serving Layer)"]
+end
+
+subgraph CURATED["Curated Layer"]
+D["Hive Tables (HDFS)"]
+end
+
+subgraph SERVING["Serving Layer"]
+E["ClickHouse"]
 G["Superset"]
+end
+
+C["Spark Cluster"]
 
 A --> B
 B --> C
@@ -67,14 +75,9 @@ end
 %% ---------- CONTROL PLANE ----------
 
 subgraph CP["Control Plane"]
-direction TB
-
 F["Airflow (Orchestration)"]
 M["Hive Metastore (Metadata)"]
-
 end
-
-%% ---------- CONTROL RELATIONSHIPS ----------
 
 F -. orchestrates .-> C
 C -. metadata .-> M
