@@ -26,10 +26,9 @@ DROP TABLE IF EXISTS yelp_core.business_core;
 DROP TABLE IF EXISTS yelp_landing.review_raw;
 DROP TABLE IF EXISTS yelp_landing.business_raw;
 
--- Option A (safe): keep databases (often удобнее для пересборки)
+-- Option A (safe): keep databases
 -- Option B (hard reset): uncomment CASCADE drops below.
 
 -- DROP DATABASE IF EXISTS yelp_mart CASCADE;
 -- DROP DATABASE IF EXISTS yelp_core CASCADE;
 -- DROP DATABASE IF EXISTS yelp_landing CASCADE;
--- DROP DATABASE IF EXISTS yelp_raw CASCADE;

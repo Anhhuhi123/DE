@@ -14,7 +14,7 @@
 -- ----------------------------
 -- 1) Databases
 -- ----------------------------
-CREATE DATABASE IF NOT EXISTS yelp_raw;
+
 CREATE DATABASE IF NOT EXISTS yelp_landing;
 CREATE DATABASE IF NOT EXISTS yelp_core;
 CREATE DATABASE IF NOT EXISTS yelp_mart;

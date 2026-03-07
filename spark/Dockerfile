@@ -5,7 +5,7 @@ USER root
 ARG HADOOP_AWS_VERSION=3.3.4
 ARG AWS_BUNDLE_VERSION=1.12.262
 
-# jars для s3a
+# jars for s3a
 RUN mkdir -p /opt/spark/jars && \
     curl -fsSL -o /opt/spark/jars/hadoop-aws-${HADOOP_AWS_VERSION}.jar \
       https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/${HADOOP_AWS_VERSION}/hadoop-aws-${HADOOP_AWS_VERSION}.jar && \

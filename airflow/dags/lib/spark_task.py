@@ -43,12 +43,11 @@ SPARK_PROFILES: dict[str, dict[str, str]] = {
 }
 
 
-# --- Base confs (без секретов) ---
 DEFAULT_CONFS: dict[str, str] = {
     # Driver networking
     "spark.driver.bindAddress": "0.0.0.0",
 
-    # S3A (MinIO) - endpoint и поведение; ключи/секреты только из env
+    # S3A (MinIO)
     "spark.hadoop.fs.s3a.endpoint": _env("S3A_ENDPOINT", "http://minio:9000"),
     "spark.hadoop.fs.s3a.path.style.access": "true",
     "spark.hadoop.fs.s3a.connection.ssl.enabled": "false",
@@ -67,10 +66,6 @@ def _spark_profile_confs() -> dict[str, str]:
 
 
 def _s3a_secret_confs() -> dict[str, str]:
-    """
-    Добавляем секреты MinIO в SparkConf ТОЛЬКО если env задан.
-    Это исключает секреты из кода и логов git.
-    """
     ak = _env("S3A_ACCESS_KEY")
     sk = _env("S3A_SECRET_KEY")
     if ak and sk:
@@ -82,12 +77,6 @@ def _s3a_secret_confs() -> dict[str, str]:
 
 
 def _default_environment_passthrough() -> Dict[str, str]:
-    """
-    Env для одноразового spark-client контейнера.
-    Передаём только whitelisted переменные, чтобы:
-    - не тащить всё окружение Airflow
-    - гарантировать доступ к S3A/CH параметрам внутри job'ов
-    """
     keys = [
         "S3A_ENDPOINT",
         "S3A_ACCESS_KEY",
@@ -143,7 +132,7 @@ def build_spark_submit_command(
     conf_parts = " ".join(f"--conf {k}={v}" for k, v in sorted(confs.items()))
     extra_parts = " ".join(args)
 
-    # IPv4-safe driver host + override через SPARK_DRIVER_HOST
+    # IPv4-safe driver host + override via SPARK_DRIVER_HOST
     return f"""bash -lc '
         set -euo pipefail
         {debug_block}

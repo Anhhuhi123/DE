@@ -68,7 +68,3 @@ def log_kv(**kwargs) -> None:
     msg = " ".join([f"{k}={v}" for k, v in kwargs.items()])
     print(msg, flush=True)
 
-
-# def die(msg: str, code: int = 2) -> "NoReturn":
-#     print(f"ERROR: {msg}", file=sys.stderr, flush=True)
-#     raise SystemExit(code)
