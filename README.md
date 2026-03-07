@@ -144,8 +144,6 @@ In this model:
 - **Docker containers** provide an isolated runtime environment for each job
 - **Spark Standalone** performs distributed data processing
 
-This approach provides execution isolation, reproducible runtime environments, and mirrors job submission patterns commonly used in production data platforms.
-
 ---
 
 ## Spark Job Packaging
@@ -521,6 +519,59 @@ docker compose down
 docker compose down -v
 docker compose up -d
 ```
+
+---
+
+## Use Cases
+
+DataLab can be used in several scenarios:
+
+- experimenting with modern data platform architectures
+- developing and testing Spark data pipelines locally
+- learning how orchestration and distributed processing interact
+- prototyping analytical pipelines before deploying them to production environments
+- demonstrating end-to-end analytical pipelines for educational purposes
+
+Because the platform runs entirely locally, it provides a safe environment for exploring distributed data processing technologies without requiring cloud infrastructure.
+
+---
+
+## Design Principles
+
+DataLab follows several architectural principles commonly used in modern data platforms:
+
+**Layered data architecture**
+
+Raw, curated, and serving layers are clearly separated to simplify data management and pipeline evolution.
+
+**Separation of orchestration and execution**
+
+Airflow coordinates pipeline execution but does not run Spark workloads directly.
+
+**Containerized job execution**
+
+Spark jobs are executed in isolated containers to provide reproducible runtime environments.
+
+**Reproducible infrastructure**
+
+The entire platform can be deployed locally using Docker Compose.
+
+**Transparent data flows**
+
+The pipeline is intentionally simple and explicit to make data movement between layers easy to understand.
+
+---
+
+## Future Extensions
+
+Possible directions for extending the platform include:
+
+- incremental data ingestion pipelines
+- table formats such as Apache Iceberg or Delta Lake
+- streaming ingestion using Kafka
+- Kubernetes-based Spark execution
+- automated data quality validation
+- integration with dbt for analytical modeling
 
 ---
 
