@@ -59,6 +59,7 @@ data/ business.json review.json
 
 Example repository structure:
 
+```
 .
 ├── docker-compose.yml
 ├── .env
@@ -70,6 +71,7 @@ Example repository structure:
 │ └── jobs
 ├── spark
 └── conf
+```
 
 These files will be automatically uploaded to MinIO during platform
 bootstrap.
