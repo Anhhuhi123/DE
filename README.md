@@ -59,8 +59,16 @@ data/ business.json review.json
 
 Example repository structure:
 
-. ├── docker-compose.yml ├── .env ├── data │ ├── business.json │ └──
-review.json ├── airflow ├── spark └── conf
+. ├── docker-compose.yml 
+  ├── .env 
+  ├── data  │ 
+            ├── business.json 
+            └── review.json 
+  ├── airflow |
+              ├── dags
+              └── jobs
+  ├── spark 
+  └── conf
 
 These files will be automatically uploaded to MinIO during platform
 bootstrap.
@@ -87,16 +95,14 @@ docker compose logs minio-init
 
 ------------------------------------------------------------------------
 
-# Service Endpoints
-
-  Service           URL
-  ----------------- -----------------------
-  MinIO API         http://localhost:9000
-  MinIO Console     http://localhost:9001
-  Spark Master UI   http://localhost:8081
-  Airflow           http://localhost:8080
-  Superset          http://localhost:8088
-  ClickHouse HTTP   http://localhost:8123
+| Service | URL |
+|--------|-----|
+| MinIO API | http://localhost:9000 |
+| MinIO Console | http://localhost:9001 |
+| Spark Master UI | http://localhost:8081 |
+| Airflow | http://localhost:8080 |
+| Superset | http://localhost:8088 |
+| ClickHouse HTTP | http://localhost:8123 |
 
 ------------------------------------------------------------------------
 
