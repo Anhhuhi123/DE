@@ -9,7 +9,7 @@ The project demonstrates how common data infrastructure systems can be combined 
 The entire platform can be started locally with a single command:
 
 ```bash
-docker compose up -d
+docker compose --profile core --profile spark --profile airflow --profile bi up -d --build
 ```
 
 
@@ -173,6 +173,7 @@ The platform is composed of several logical layers commonly found in modern anal
 - Stores raw dataset files
 - Acts as the **raw data lake**
 - Spark reads data using the S3A connector
+- The Compose service uses PGSTY Silo, an S3-compatible MinIO fork, as its local object store.
 
 ### Processing Layer
 
@@ -331,7 +332,7 @@ data/review.json
 2. Start the platform
 
 ```bash
-docker compose up -d
+docker compose --profile core --profile spark --profile airflow --profile bi up -d --build
 ```
 
 3. Verify services
@@ -345,7 +346,7 @@ docker compose ps
 Hive:
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose exec hiveserver2 \
+MSYS_NO_PATHCONV=1 docker compose --profile core --profile spark --profile airflow --profile bi exec hiveserver2 \
   beeline -u jdbc:hive2://localhost:10000/default \
   -f /workspace/ddl/01_hive_up.sql
 ```
@@ -353,7 +354,7 @@ MSYS_NO_PATHCONV=1 docker compose exec hiveserver2 \
 ClickHouse:
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose exec -T clickhouse \
+MSYS_NO_PATHCONV=1 docker compose --profile core --profile spark --profile airflow --profile bi exec -T clickhouse \
   clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
 ```
 
@@ -411,7 +412,7 @@ docker compose ps
 The `minio-init` container prepares the object storage and uploads the initial dataset.
 
 ```bash
-docker compose logs minio-init
+docker compose --profile core --profile spark --profile airflow --profile bi logs minio-init
 ```
 
 ---
@@ -458,7 +459,7 @@ These scripts create the required databases and tables used by Spark jobs and Su
 For Git Bash on Windows:
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose exec hiveserver2 \
+MSYS_NO_PATHCONV=1 docker compose --profile core --profile spark --profile airflow --profile bi exec hiveserver2 \
   beeline -u jdbc:hive2://localhost:10000/default \
   -f /workspace/ddl/01_hive_up.sql
 ```
@@ -466,9 +467,16 @@ MSYS_NO_PATHCONV=1 docker compose exec hiveserver2 \
 For Linux/macOS:
 
 ```bash
-docker compose exec hiveserver2 \
+docker compose --profile core --profile spark --profile airflow --profile bi exec hiveserver2 \
   beeline -u jdbc:hive2://localhost:10000/default \
   -f /workspace/ddl/01_hive_up.sql
+```
+
+After creating the Hive tables, grant the local Spark jobs write access to the HDFS landing and warehouse paths:
+
+```bash
+docker compose --profile core --profile spark --profile airflow --profile bi exec namenode \
+  hdfs dfs -chmod -R 777 /data/landing /user/hive/warehouse
 ```
 
 ## Initialize ClickHouse Schema
@@ -476,14 +484,14 @@ docker compose exec hiveserver2 \
 For Git Bash on Windows:
 
 ```bash
-MSYS_NO_PATHCONV=1 docker compose exec -T clickhouse \
+MSYS_NO_PATHCONV=1 docker compose --profile core --profile spark --profile airflow --profile bi exec -T clickhouse \
   clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
 ```
 
 For Linux/macOS:
 
 ```bash
-docker compose exec -T clickhouse \
+docker compose --profile core --profile spark --profile airflow --profile bi exec -T clickhouse \
   clickhouse-client --multiquery < ddl/02_clickhouse_up.sql
 ```
 
@@ -523,7 +531,7 @@ docker compose down
 
 ```bash
 docker compose down -v
-docker compose up -d
+docker compose --profile core --profile spark --profile airflow --profile bi up -d --build
 ```
 
 ---

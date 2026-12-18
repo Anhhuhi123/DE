@@ -173,6 +173,7 @@ services:
   hive-metastore:
     build:
       context: ./hive
+    image: datalab-hive:latest
     profiles: ["core"]
     container_name: hive-metastore
     hostname: hive-metastore
@@ -209,8 +210,7 @@ services:
       retries: 30
 
   hiveserver2:
-    build:
-      context: ./hive
+    image: datalab-hive:latest
     profiles: ["core"]
     container_name: hiveserver2
     hostname: hiveserver2
@@ -241,7 +241,7 @@ services:
   # CORE: MinIO (S3)
   # =========================
   minio:
-    image: minio/minio
+    image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     profiles: ["core"]
     container_name: minio
     hostname: minio
@@ -262,7 +262,7 @@ services:
       retries: 30
 
   minio-init:
-    image: minio/mc
+    image: docker.io/pgsty/mc:RELEASE.2026-12-16T00-00-00Z
     profiles: ["core"]
     container_name: minio-init
     networks: [datalab]
@@ -291,7 +291,7 @@ services:
       mc anonymous set download local/raw || true;
 
       echo '[minio-init] validating source files';
-      [ -s /data/business.json ] || { echo '[minio-init] ERROR: /data/business.json is missing or empty'; exit 2; }
+      [ -s /data/business.json ] || { echo '[minio-init] ERROR: /data/business.json is missing or empty'; exit 2; };
       [ -s /data/review.json ] || { echo '[minio-init] ERROR: /data/review.json is missing or empty'; exit 2; }
 
       if mc stat local/raw/yelp/business/full/business.json >/dev/null 2>&1; then
@@ -322,6 +322,7 @@ services:
   spark-master:
     build:
       context: ./spark
+    image: datalab-spark:latest
     profiles: ["spark"]
     container_name: spark-master
     hostname: spark-master
@@ -347,8 +348,7 @@ services:
     command: ["bash", "-lc", "/opt/spark/sbin/start-master.sh --host spark-master --port 7077 --webui-port 8080; tail -f /opt/spark/logs/*"]
 
   spark-worker-1:
-    build:
-      context: ./spark
+    image: datalab-spark:latest
     profiles: ["spark"]
     container_name: spark-worker-1
     hostname: spark-worker-1
@@ -368,8 +368,7 @@ services:
     command: ["bash", "-lc", "/opt/spark/sbin/start-worker.sh spark://spark-master:7077 --webui-port 8081; tail -f /opt/spark/logs/*"]
 
   spark-worker-2:
-    build:
-      context: ./spark
+    image: datalab-spark:latest
     profiles: ["spark"]
     container_name: spark-worker-2
     hostname: spark-worker-2
@@ -389,8 +388,7 @@ services:
     command: ["bash", "-lc", "/opt/spark/sbin/start-worker.sh spark://spark-master:7077 --webui-port 8081; tail -f /opt/spark/logs/*"]
 
   spark-worker-3:
-    build:
-      context: ./spark
+    image: datalab-spark:latest
     profiles: ["spark"]
     container_name: spark-worker-3
     hostname: spark-worker-3
@@ -437,6 +435,7 @@ services:
   airflow-init:
     build:
       context: ./airflow
+    image: datalab-airflow:latest
     profiles: ["airflow"]
     container_name: airflow-init
     hostname: airflow-init
@@ -472,12 +471,11 @@ services:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
       - ./conf:/opt/conf:ro
-    command: ["bash", "-lc", "airflow db migrate && airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin || true"]
+    command: ["bash", "-lc", "airflow db migrate && (airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin || true) && airflow pools set spark_mvp 3 'Spark job concurrency'"]
     restart: "no"
 
   airflow-webserver:
-    build:
-      context: ./airflow
+    image: datalab-airflow:latest
     profiles: ["airflow"]
     container_name: airflow-webserver
     hostname: airflow-webserver
@@ -538,8 +536,7 @@ services:
       retries: 30
 
   airflow-scheduler:
-    build:
-      context: ./airflow
+    image: datalab-airflow:latest
     profiles: ["airflow"]
     container_name: airflow-scheduler
     hostname: airflow-scheduler

@@ -35,8 +35,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS yelp_landing.business_raw (
   latitude      DOUBLE,
   longitude     DOUBLE,
   stars         DOUBLE,
-  review_count  INT,
-  is_open       INT,
+  review_count  BIGINT,
+  is_open       BIGINT,
   attributes    STRING,   -- JSON blob
   categories    STRING,   -- comma-separated
   hours         STRING    -- JSON blob (nullable)
@@ -73,8 +73,8 @@ CREATE TABLE IF NOT EXISTS yelp_core.business_core (
   latitude      DOUBLE,
   longitude     DOUBLE,
   stars         DOUBLE,
-  review_count  INT,
-  is_open       INT
+  review_count  BIGINT,
+  is_open       BIGINT
 )
 STORED AS PARQUET;
 
@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS yelp_mart.mart_top_businesses_per_category (
   category       STRING,
   city           STRING,
   stars          DOUBLE,
-  review_count   INT,
+  review_count   BIGINT,
   rn             INT
 )
 STORED AS PARQUET;
@@ -185,10 +185,10 @@ CREATE TABLE IF NOT EXISTS yelp_mart.mart_review_fact_enriched (
   state                  STRING,
   latitude               DOUBLE,
   longitude              DOUBLE,
-  is_open                INT,
+  is_open                BIGINT,
 
   business_stars         DOUBLE,
-  business_review_count  INT,
+  business_review_count  BIGINT,
 
   user_id                STRING,
   review_stars           INT,

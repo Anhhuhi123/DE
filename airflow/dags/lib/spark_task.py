@@ -7,7 +7,7 @@ from airflow.providers.docker.operators.docker import DockerOperator
 from docker.types import Mount
 
 
-DEFAULT_IMAGE = "datalab-spark-master:latest"
+DEFAULT_IMAGE = "datalab-spark:latest"
 DEFAULT_NETWORK = "datalabnet"
 DEFAULT_MASTER = "spark://spark-master:7077"
 SPARK_SUBMIT_BIN = "/opt/spark/bin/spark-submit"
